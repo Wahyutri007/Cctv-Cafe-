@@ -1,0 +1,253 @@
+DUA WEBCAM UNTUK AREA BERBEDA
+
+Dashboard browser
+-----------------
+1. Buka http://127.0.0.1:8765 di browser. Jika dashboard sudah tampil,
+   langsung gunakan server yang berjalan.
+2. Jika halaman belum terbuka, sambungkan webcam dan tutup jendela OpenCV
+   lama dengan q. Jalankan dua baris berikut di PowerShell:
+       cd D:\aziz\Cafe
+       .\.venv\Scripts\python.exe dashboard_server.py
+3. Biarkan terminal terbuka dan buka kembali http://127.0.0.1:8765.
+   Satu perintah Python di atas memuat dashboard dan semua kamera terdaftar.
+   Gunakan cafe_monitor.py atau multi_camera.py hanya untuk mode OpenCV.
+4. Pilih satu meja untuk membuka kamera dan menyorot zonanya. Pilih Semua
+   kamera untuk melihat kedua gambar. Pada layar kecil, memilih meja membawa
+   Anda ke panel kamera. Status jeda tetap terlihat pada baris meja.
+5. Ganti mode di panel kamera atau Pengaturan. Pilih Atur zona untuk mengedit
+   area kursi pada gambar yang dibekukan. Riwayat sesi dapat difilter dan diunduh.
+6. Jika kamera bermasalah, periksa sambungan USB dan tutup aplikasi lain yang
+   memakai webcam, lalu klik Mulai kamera atau Mulai semua.
+
+Jika muncul "port sedang dipakai" atau "WinError 10048", buka alamat
+dashboard di browser. Jika dashboard tampil, server sudah berjalan.
+Perintah kedua akan berhenti sebelum mencoba mengambil webcam.
+
+Ctrl+C di terminal yang menjalankan server menghentikan dashboard dan pemantauan.
+Foto dan video disimpan saat Anda menekan Foto atau Rekam. Gambar pratinjau
+diproses di memori.
+
+Menambah kamera dari dashboard
+------------------------------
+1. Buka Pengaturan > Tambah kamera. Untuk webcam, pilih perangkat dari hasil
+   pemindaian Windows. Indeks dan backend akan terisi otomatis. Anda juga bisa
+   mengisi indeks secara manual. Setelah memasang ulang kabel, pilih Pindai ulang.
+2. Isi nama dan mode, lalu pilih Simpan kamera. Setelah pratinjau muncul, gunakan
+   Atur zona untuk menyimpan area kursi yang ingin dipantau.
+3. Jika satu webcam tidak muncul, uji webcam itu sendirian pada port USB lain
+   yang langsung ke PC. Periksa kategori Cameras di Device Manager, lalu
+   pindai lagi. Indeks dimulai dari 0 dan bisa berubah setelah kabel dilepas.
+4. Gunakan Hapus kamera pada baris perangkat untuk menghentikan pemantauan dan
+   menghapusnya dari daftar. Zona, rekaman, serta riwayat sesi di disk disimpan.
+   Daftar kamera tersimpan di data/dashboard.json.
+5. Pilih Edit kamera untuk mengubah nama atau mode. Untuk mengubah indeks,
+   backend, atau URL, centang Ubah sumber atau backend kamera. Pengaturan
+   tersimpan untuk kamera yang sama beserta riwayat dan zona sebelumnya.
+   Periksa kembali posisi zona setelah kamera dipindah atau diganti sumbernya.
+
+HP dan CCTV di jaringan yang sama
+--------------------------------
+1. Sambungkan PC dan HP/CCTV ke router yang sama. PC boleh memakai kabel LAN
+   sementara HP memakai Wi-Fi. Hidupkan ONVIF pada kamera atau DVR/NVR, atau
+   aktifkan stream di aplikasi kamera HP.
+2. Buka Pengaturan > Tambah kamera > HP/CCTV satu jaringan.
+   Klik Pindai jaringan, lalu pilih perangkat yang muncul. Pemindaian mencari
+   CCTV yang merespons ONVIF dan stream RTSP/MJPEG yang diumumkan lewat mDNS.
+3. Untuk ONVIF, isi akun pengguna ONVIF jika perangkat memerlukannya.
+   Simpan kamera untuk membuka stream dari profil pertama. Untuk memilih
+   kanal DVR/NVR lain, masukkan URL stream kanal tersebut secara manual.
+4. Jika perangkat belum muncul, pilih Masukkan URL manual dan salin URL
+   RTSP, RTSPS, atau HTTP(S) langsung dari aplikasi kamera atau DVR/NVR.
+   HP perlu menjalankan aplikasi yang menyajikan stream video. Gunakan URL
+   videonya, misalnya yang berakhiran /video, jika aplikasi juga menampilkan
+   alamat halaman pengaturan.
+5. Setelah pratinjau muncul, pilih Atur zona.
+
+Hasil pemindaian ONVIF berlaku lima menit. URL stream disimpan di konfigurasi
+dashboard lokal, termasuk kredensial yang diperlukan untuk membuka video.
+
+Bluetooth di Windows
+--------------------
+1. Pasang atau aktifkan adaptor Bluetooth di PC, lalu buat perangkat dapat
+   ditemukan. Pilih Pengaturan > Tambah kamera > Bluetooth PAN.
+2. Klik Pindai Bluetooth, pilih perangkat, lalu Pasangkan. Konfirmasikan
+   pemasangan di Windows dan perangkat bila diminta.
+3. Untuk perangkat yang menyediakan jaringan Bluetooth PAN, hubungkan PC ke PAN
+   tersebut lewat pengaturan Windows. Masukkan URL video lalu simpan kamera.
+   Untuk perangkat yang tampil sebagai webcam Windows, gunakan pilihan USB
+   atau virtual. Pemasangan Bluetooth dan pembukaan video adalah dua langkah.
+
+CCTV IP dan DVR/NVR dapat dipakai jika menyediakan ONVIF atau URL video RTSP
+maupun HTTP(S). Kamera analog memerlukan DVR atau perangkat tangkap yang
+muncul sebagai webcam. Perangkat yang aksesnya hanya lewat aplikasi cloud
+produsen memerlukan dukungan stream lokal untuk dipakai di dashboard ini.
+
+Analitik dan asisten Bionic
+---------------------------
+Buka Analitik untuk melihat periode 7, 30, atau 90 hari. Filter kamera berlaku
+untuk grafik dan pertanyaan AI. Sesi dikelompokkan menurut waktu mulai (WIB).
+Gunakan Tanya AI untuk membuka panel. Tutup asisten untuk kembali ke grafik.
+Pilih batang pada grafik untuk melihat jumlah sesi tepatnya. Panah kiri atau
+kanan berpindah batang dengan keyboard. Gunakan Per meja atau Per kamera untuk
+mengganti peringkat.
+Riwayat menampilkan 20 sesi per halaman. Unduh CSV mengambil semua sesi yang
+sesuai dengan filter saat ini.
+Perbandingan memakai periode sebelumnya dengan jumlah hari yang sama. Hari
+tanpa catatan belum tentu hari tanpa pengunjung karena durasi kamera aktif
+tidak dicatat. Mode Presence menghitung kehadiran di zona.
+
+Asisten memakai Bionic pada http://localhost:1234/v1 dengan model
+qwen2.5-vl-7b-instruct. Pilihan Ollama lokal memakai qwen3:4b-instruct.
+Jika model belum siap, nyalakan layanan model lalu pilih Periksa lagi.
+Pertanyaan dan ringkasan angka dikirim ke layanan yang dipilih. Gambar kamera,
+rekaman, dan identitas pengunjung tidak dikirim. Percakapan ada di tab browser
+selama halaman terbuka.
+
+Pengaturan opsional pada lingkungan terminal server:
+   BIONIC_BASE_URL  = alamat API yang berakhir dengan /v1
+   BIONIC_MODEL     = ID model sesuai daftar /v1/models
+   BIONIC_API_KEY   = token server jika diwajibkan oleh layanan
+   CAFE_LOCAL_MODEL = ID model yang terpasang di Ollama
+Nilai tersebut dibaca saat server mulai. Simpan token sebagai variabel lingkungan
+server dan jangan masukkan ke halaman browser atau file proyek.
+
+Jendela OpenCV
+--------------
+
+1. Colokkan kedua webcam. Tutup jendela monitor satu kamera dengan tombol q.
+2. Jalankan dari folder proyek:
+   .\.venv\Scripts\python.exe multi_camera.py
+3. Pilih mode Kamera 1 lalu Kamera 2 melalui menu:
+   Klik Presence, Pose ketat, atau Hybrid; atau tekan 1, 2, 3.
+   ENTER memakai pilihan hijau. Q/ESC membatalkan peluncuran.
+4. Setup Kamera 1 terbuka jika zonanya belum ada:
+   SPASI -> gambar zona meja -> ENTER.
+   Untuk meja lain, gambar lagi -> ENTER.
+   Tekan s setelah semua meja pada Kamera 1 selesai.
+5. Lakukan hal yang sama saat setup Kamera 2 terbuka.
+6. Setelah kedua setup disimpan, dua jendela monitor YOLO asli akan terbuka.
+   Tombol q menutup kamera pada jendela aktif. Ctrl+C di terminal peluncur
+   menutup semua kamera dan mencatat sesi yang sedang berjalan.
+
+Zona dan hasil dipisahkan:
+   data/cam0/tables.json       output/cam0/sessions.csv
+   data/cam1/tables.json       output/cam1/sessions.csv
+Ringkasan, foto manual, dan rekaman manual juga masuk ke folder kamera sendiri.
+Foto/video tidak disimpan otomatis. Setiap kamera memakai YOLO dan tracker sendiri.
+
+Nama meja boleh sama pada kamera berbeda karena hasil berada di folder berbeda.
+Kamera mengawasi area berbeda; sesi lintas kamera belum digabungkan.
+
+Perintah tambahan:
+   .\.venv\Scripts\python.exe multi_camera.py --setup
+       Menggambar ulang semua zona secara bergiliran.
+   .\.venv\Scripts\python.exe multi_camera.py --setup --camera cam1
+       Menggambar ulang zona kamera kedua saja.
+   .\.venv\Scripts\python.exe multi_camera.py --camera cam1
+       Menjalankan kamera kedua saja.
+   .\.venv\Scripts\python.exe multi_camera.py --list-cams
+       Mencari indeks kamera; tutup monitor sebelum melakukan pencarian.
+
+Pengaturan berada di blok CONFIG pada multi_camera.py:
+   CAMERAS: ID, NAME, SOURCE, OVERRIDES untuk tiap kamera.
+   DATA_DIR dan OUTPUT_DIR: folder induk untuk semua kamera.
+   Contoh OVERRIDES: {"IMGSZ": 480, "CAM_WIDTH": 640, "CAM_HEIGHT": 480}.
+   Pengaturan lain mengikuti CONFIG pada cafe_monitor.py.
+File hasil harus berupa path relatif agar tetap terpisah per kamera.
+
+Pilihan mode
+------------
+Presence: keberadaan orang di zona; cocok untuk kamera atas.
+Pose ketat: hanya pose duduk terkonfirmasi yang dihitung. Keypoint tidak
+terbaca tidak dianggap duduk. Kamera samping dengan tubuh terlihat lebih sesuai.
+Hybrid: aturan pose, dengan toleransi singkat ketika keypoint hilang setelah
+orang yang sama pernah terkonfirmasi duduk. Orang baru dengan pose tidak jelas
+tidak langsung dianggap duduk. Pose berdiri tidak mendapat toleransi Hybrid.
+
+Mode ditampilkan di panel monitor. BELUM YAKIN berwarna kuning dan terpisah
+dari daftar meja kosong/terisi yang diketahui. Saat ada customer lain yang
+masih terkonfirmasi duduk di meja tersebut, meja tetap terisi.
+ENTER_SEC dan LEAVE_SEC tetap berlaku; POSTURE_CONFIRM_SEC mengatur lama pose
+konsisten, HYBRID_HOLD_SEC mengatur toleransi pose hilang (bawaan 1,5 detik).
+Selama toleransi, hitungan duduk dipertahankan sehingga durasi dapat bertambah
+hingga HYBRID_HOLD_SEC setelah pose duduk terakhir. Setelah toleransi habis,
+timer berhenti diperpanjang dan sesi berakhir mengikuti LEAVE_SEC dari deteksi
+yang masih dihitung terakhir. Jika tidak ingin toleransi, gunakan Pose ketat.
+
+Perintah tanpa menu:
+   .\.venv\Scripts\python.exe multi_camera.py --mode hybrid
+       Semua kamera memakai Hybrid.
+   .\.venv\Scripts\python.exe multi_camera.py --camera-mode cam0=presence --camera-mode cam1=hybrid
+       Kamera 1 Presence, Kamera 2 Hybrid.
+   .\.venv\Scripts\python.exe cafe_monitor.py --mode pose
+       Monitor satu kamera dengan Pose ketat; --pose tetap menjadi alias.
+   .\.venv\Scripts\python.exe cafe_monitor.py --choose-mode
+       Menu mode untuk monitor satu kamera.
+
+Untuk mengganti mode, tutup monitor dengan q lalu jalankan lagi. Pilihan menu
+berlaku pada peluncuran itu. Agar pilihan tetap, isi MODE di OVERRIDES tiap
+kamera dan ubah CHOOSE_MODE_ON_START pada multi_camera.py menjadi False.
+--mode berlaku umum; --camera-mode mengutamakan pilihan per kamera.
+--choose-mode memaksa menu tampil dengan pilihan CLI sebagai nilai awal.
+CSV mencatat mode pada kolom catatan supaya sesi dari mode berbeda dapat dikenali.
+Mode pose memakai model yolo11s-pose; Presence memakai model deteksi yang lama.
+Akurasi duduk/berdiri dan FPS mode pose tetap perlu diuji pada sudut kamera nyata.
+
+Indeks webcam dapat berubah setelah perangkat dicabut/dipasang ulang. Cocokkan
+gambar pada jendela setup dengan area kamera sebelum menggunakan kembali zona.
+Perintah satu kamera python cafe_monitor.py tetap tersedia seperti sebelumnya.
+
+Pengaturan FPS pada PC ini
+-------------------------
+Kamera 1 memakai CAM_BACKEND dshow, Kamera 2 memakai msmf. Keduanya tetap
+1280x720 sehingga resolusi zona tidak perlu diubah. Pada uji 27 November 2026,
+webcam kedua dengan dshow hanya mengirim sekitar 4,8 FPS bahkan tanpa YOLO.
+Dengan msmf, uji kedua kamera bersamaan beserta YOLO dan overlay menghasilkan
+sekitar 20,4 FPS untuk kamera pertama dan 30,5 FPS untuk kamera kedua.
+Angka ini hasil uji singkat, bukan jaminan FPS tetap pada setiap kondisi.
+Rincian: output/camera_backend_fps_verification.json.
+Jika webcam diganti atau urutan indeks berubah, backend terbaik perlu dicek lagi.
+
+
+Layar informasi pengunjung dan kesiapan meja
+--------------------------------------------
+Buka http://127.0.0.1:8765/display pada TV atau monitor pintu masuk. Tombol
+Layar penuh membuka tampilan untuk pengunjung. Layar memperbarui status
+setiap 3 detik dan hanya menghitung Siap digunakan sebagai meja tersedia.
+Layar menampilkan CCTV langsung per area dengan zona, nama, dan status meja
+di atas gambar. Pilih nama meja di bawah kamera untuk menyorot zonanya.
+Meja baru siap juga disorot langsung pada gambar selama 20 detik.
+Jika kamera dijeda atau terputus, gambar ditutup pemberitahuan dan status
+meja pada kamera tersebut menjadi belum dapat dipastikan.
+
+Konfigurasi awal satu kali
+1. Pada Pengaturan, mulai kamera lalu pilih Atur zona.
+2. Pilih meja dan isi Lantai atau area, misalnya Lantai 1.
+3. Area kursi tetap dipakai untuk mendeteksi pemakaian meja.
+4. Pilih Permukaan meja > Gambar ulang area. Klik sedikitnya tiga titik
+   mengelilingi permukaan meja, lalu Selesaikan zona.
+5. Simpan zona. Ulangi pada meja lain. Saat belum ada lantai, layar memakai
+   nama area kamera agar lokasi tidak ditebak.
+
+Status berjalan otomatis
+- Terisi jika pemakaian area kursi terkonfirmasi.
+- Ditinggal sebentar selama jeda setelah kursi kosong, bawaan 180 detik.
+  Durasi jeda per meja dapat diatur 15 sampai 900 detik.
+- Kosong perlu dibersihkan setelah dua pemeriksaan permukaan melihat sisa.
+- Siap digunakan setelah kursi kosong melewati jeda dan dua pemeriksaan
+  konsisten melihat permukaan jelas serta bebas sisa dan barang pribadi.
+- Belum dapat dipastikan jika gambar terhalang, kamera dijeda/terputus,
+  zona permukaan belum ada, AI tidak aktif, atau hasil pemeriksaan kedaluwarsa.
+
+Pemeriksaan permukaan memakai potongan gambar di memori yang dikirim ke
+Bionic lokal http://localhost:1234/v1, model qwen2.5-vl-7b-instruct.
+Nyalakan Bionic dan server modelnya. Permintaan berurutan dengan jarak
+sedikitnya 15 detik per meja berbagi giliran dengan chatbot. Meja perlu
+diuji pada sudut dan pencahayaan kamera sebenarnya sebelum dipakai melayani
+pengunjung. Kondisi terlihat bersih tidak mengukur sanitasi.
+
+Saat meja yang sebelumnya dipakai atau kotor berubah menjadi siap,
+lokasinya disorot selama 20 detik. Membuka ulang layar tidak mengulangi
+sorotan dari kejadian lama. Saat data terhenti, meja menjadi belum pasti.
+Jeda adalah perkiraan berdasarkan keberadaan orang, bukan bukti identitas
+pelanggan kembali. Catatan sesi CSV tetap mengikuti mesin sesi yang ada.

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24483d">
+  <title>Cafe Monitor — Pantauan meja</title>
+  <meta name="description" content="Pantau kamera dan status meja kafe dari satu ruang kerja.">
+  <link rel="preload" href="/static/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="stylesheet" href="/static/analytics.css">
+  <script src="/static/app.js" defer></script>
+  <script src="/static/analytics.js" defer></script>
+  <script src="/static/camera-settings.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Langsung ke isi</a>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10 5-3v10l-5-3"/></symbol>
+    <symbol id="i-tables" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l3 2"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-zone" viewBox="0 0 24 24"><path d="m5 5 14 2-3 12-11-3Z"/><path d="M3 3h4v4H3zm14 2h4v4h-4zm-3 12h4v4h-4zM3 14h4v4H3z"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-record" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8 16v-4m5 4V7m5 9v-6"/></symbol>
+  </svg>
+
+  <aside class="sidebar" aria-label="Navigasi utama">
+    <a class="brand" href="#pantauan" aria-label="Cafe Monitor, pantauan"><span class="brand-mark"><svg class="icon"><use href="#i-tables"/></svg></span><span>Cafe<span class="brand-second">Monitor</span></span></a>
+    <nav class="nav-links">
+      <a href="#pantauan" class="nav-link active" aria-label="Pantauan" title="Pantauan" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Pantauan</span></a>
+      <a href="#riwayat" class="nav-link" aria-label="Riwayat sesi" title="Riwayat sesi"><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg><span>Riwayat sesi</span></a>
+      <a href="#analitik" class="nav-link" aria-label="Analitik" title="Analitik"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span>Analitik</span></a>
+      <a href="#pengaturan" class="nav-link" aria-label="Pengaturan" title="Pengaturan"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span>Pengaturan</span></a>
+    </nav>
+    <div class="sidebar-bottom"><p>Ruang kerja kafe Anda.</p><button class="sidebar-stop" id="stop-all"><svg class="icon" aria-hidden="true"><use href="#i-stop"/></svg><span>Hentikan semua</span></button><span class="local-note">Berjalan di PC ini</span></div>
+  </aside>
+
+  <main id="main" tabindex="-1">
+    <header class="page-header">
+      <div><h1 id="page-title">Pantauan meja</h1><p id="page-subtitle">Lihat mejanya. Pastikan lewat kameranya.</p></div>
+      <div class="header-actions"><div class="clock"><time id="clock-time">—</time><span id="clock-date">Waktu Jakarta</span></div><button class="button primary" id="all-primary"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Mulai semua</span></button></div>
+    </header>
+    <div class="connection-banner" id="connection-banner" role="status" hidden>Dashboard sedang menyambungkan kembali data. Status meja terakhir belum diperbarui.</div>
+
+    <section id="pantauan" class="page-section">
+      <div class="overview-strip" id="overview" aria-label="Ringkasan status meja" aria-busy="true">
+        <span class="overview-total"><svg class="icon" aria-hidden="true"><use href="#i-tables"/></svg><strong id="total-tables">—</strong> meja</span>
+        <span><i class="status-dot free" aria-hidden="true"></i><strong id="total-free">—</strong> kosong</span>
+        <span><i class="status-dot occupied" aria-hidden="true"></i><strong id="total-occupied">—</strong> terisi</span>
+        <span><i class="status-dot uncertain" aria-hidden="true"></i><strong id="total-uncertain">—</strong> perlu dilihat</span>
+        <span class="overview-camera" id="camera-summary">Menghubungkan kamera…</span>
+      </div>
+
+      <div class="workspace" id="workspace">
+        <section class="tables-pane" aria-labelledby="tables-heading">
+          <div class="section-heading"><div><h2 id="tables-heading">Meja saat ini</h2><p>Pilih meja untuk melihat zonanya.</p></div><span class="count-tag" id="table-count">—</span></div>
+          <div class="table-filters" role="group" aria-label="Filter status meja"><button data-filter="all" class="filter active" aria-pressed="true">Semua</button><button data-filter="free" class="filter" aria-pressed="false">Siap</button><button data-filter="occupied" class="filter" aria-pressed="false">Terisi</button></div>
+          <div id="tables-list" class="tables-list"><div class="empty-state"><svg class="icon" aria-hidden="true"><use href="#i-tables"/></svg><p>Menyiapkan daftar meja…</p></div></div>
+          <div class="table-legend"><span class="status-dot uncertain" aria-hidden="true"></span><p>“Belum yakin” berarti pose atau gambar belum cukup jelas.</p></div>
+        </section>
+
+        <div class="camera-workspace">
+          <div class="camera-switcher"><div id="camera-tabs" class="camera-tabs" role="group" aria-label="Pilih kamera"></div><button class="button quiet view-toggle" id="view-toggle" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span>Semua kamera</span></button></div>
+          <div class="camera-grid" id="camera-grid" aria-label="Gambar kamera"></div>
+          <div class="empty-state" id="no-cameras" hidden><p>Belum ada kamera terdaftar.</p><a class="button secondary" href="#pengaturan">Buka pengaturan kamera</a></div>
+          <section class="recent-sessions" aria-labelledby="recent-heading"><div class="section-heading"><div><h2 id="recent-heading">Terakhir tercatat</h2><p>Sesi yang sudah selesai.</p></div><a href="#riwayat" class="text-link">Lihat riwayat</a></div><div id="recent-list"><p class="subtle loading-text">Membaca riwayat sesi…</p></div></section>
+        </div>
+      </div>
+      <p class="privacy-note">Foto dan rekaman hanya disimpan saat Anda memilih tombolnya.</p>
+    </section>
+
+    <section id="riwayat" class="page-section" hidden aria-labelledby="history-heading">
+      <div class="content-panel"><div class="section-heading"><div><h2 id="history-heading">Riwayat sesi</h2><p>Catatan sesi, diurutkan dari yang terbaru.</p></div><button class="button secondary" id="export-history"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Unduh CSV</button></div>
+        <div class="history-toolbar"><div class="field"><label for="history-camera">Kamera</label><select id="history-camera"><option value="">Semua kamera</option></select></div><div class="field search-field"><label for="history-search">Cari nama meja</label><div class="search-input"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="history-search" name="table-search" type="search" autocomplete="off" placeholder="Contoh: Teras…"></div></div><button class="button quiet" id="refresh-history">Perbarui</button></div>
+        <p id="history-error" class="inline-error" role="status" hidden></p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Tabel riwayat sesi"><table class="history-table"><caption class="sr-only">Riwayat sesi, diurutkan dari yang paling baru</caption><thead><tr><th scope="col">Meja</th><th scope="col">Kamera</th><th scope="col">Mulai</th><th scope="col">Selesai</th><th scope="col" class="numeric">Durasi</th><th scope="col" class="numeric">Orang maks.</th><th scope="col">Catatan</th></tr></thead><tbody id="history-body"></tbody></table></div>
+        <div id="history-empty" class="empty-state" hidden><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg><h3>Belum ada sesi yang cocok</h3><p>Coba nama meja lain atau pilih semua kamera.</p></div>
+        <nav class="pagination" id="history-pagination" aria-label="Halaman riwayat"><p class="subtle" id="history-count" role="status">Memuat riwayat…</p><div><button id="history-prev" class="button secondary" type="button" disabled>Sebelumnya</button><span id="history-page" class="subtle"></span><button id="history-next" class="button secondary" type="button" disabled>Berikutnya</button></div></nav>
+      </div>
+    </section>
+
+    <section id="analitik" class="page-section" hidden aria-labelledby="page-title">
+      <form class="analysis-filters" id="analysis-filters" aria-label="Filter analitik">
+        <div class="field"><label for="analysis-days">Periode</label><select id="analysis-days"><option value="7">7 hari terakhir</option><option value="30" selected>30 hari terakhir</option><option value="90">90 hari terakhir</option></select></div>
+        <div class="field"><label for="analysis-camera">Kamera</label><select id="analysis-camera"><option value="">Semua kamera</option></select></div>
+        <button class="button secondary" type="submit">Perbarui data</button>
+        <button class="button primary analysis-jump" type="button" id="analysis-jump" aria-expanded="false" aria-controls="assistant-panel">Tanya AI</button>
+      </form>
+      <p class="inline-error" id="analysis-error" role="alert" hidden></p>
+      <div class="analysis-workspace">
+        <div class="analysis-data" id="analysis-data" aria-busy="false">
+          <section class="content-panel analytics-panel" aria-labelledby="period-heading">
+            <div class="section-heading"><div><h2 id="period-heading">Ringkasan periode</h2><p id="analysis-period">Membaca catatan sesi…</p></div></div>
+            <dl class="analytics-metrics" id="analytics-metrics">
+              <div><dt>Sesi tercatat</dt><dd id="metric-sessions">—</dd><span id="metric-previous"></span></div>
+              <div><dt>Durasi rata-rata</dt><dd id="metric-average">—</dd><span id="metric-median"></span></div>
+              <div><dt>Jam mulai terbanyak</dt><dd id="metric-peak">—</dd><span id="metric-peak-count"></span></div>
+              <div><dt>Total durasi sesi</dt><dd id="metric-total-duration">—</dd></div>
+            </dl>
+            <p class="subtle" id="analysis-empty" hidden>Belum ada sesi pada periode dan kamera ini. Coba rentang yang lebih panjang atau kamera lain.</p>
+          </section>
+          <div class="analysis-charts">
+            <section class="content-panel analytics-panel" aria-labelledby="daily-heading">
+              <h2 id="daily-heading">Sesi per hari</h2>
+              <p class="chart-point" id="daily-point" role="status"></p>
+              <div class="chart-scroll" id="daily-chart"></div>
+              <details class="chart-details"><summary>Lihat angka per hari</summary><div class="table-scroll" id="daily-values"></div></details>
+            </section>
+            <section class="content-panel analytics-panel" aria-labelledby="hourly-heading">
+              <h2 id="hourly-heading">Pola jam mulai</h2>
+              <p class="chart-point" id="hourly-point" role="status"></p>
+              <div class="chart-scroll" id="hourly-chart"></div>
+              <details class="chart-details"><summary>Lihat angka per jam</summary><div class="table-scroll" id="hourly-values"></div></details>
+            </section>
+          </div>
+          <section class="content-panel analytics-panel" aria-labelledby="comparison-heading">
+            <div class="section-heading analytics-comparison">
+              <div><h2 id="comparison-heading">Penggunaan meja dan kamera</h2><p>Urutan berdasarkan jumlah sesi tercatat.</p></div>
+              <div class="table-filters analysis-ranking-tabs" role="group" aria-label="Kelompok peringkat">
+                <button class="filter active" type="button" data-ranking="table" aria-pressed="true">Per meja</button>
+                <button class="filter" type="button" data-ranking="camera" aria-pressed="false">Per kamera</button>
+              </div>
+            </div>
+            <div class="table-scroll" id="camera-ranking" hidden></div>
+            <div class="table-scroll" id="table-ranking"></div>
+          </section>
+          <section class="analytics-notes" aria-labelledby="quality-heading">
+            <h2 id="quality-heading">Cakupan data</h2>
+            <p id="analysis-quality" class="subtle"></p>
+            <p class="subtle">Sumbernya CSV per kamera. Satu sesi tidak mewakili satu orang. Hari tanpa sesi bisa berarti kamera tidak aktif. Mode Presence mengukur kehadiran di zona.</p>
+          </section>
+        </div>
+        <section class="content-panel assistant-panel" id="assistant-panel" aria-labelledby="assistant-heading" hidden>
+          <div class="section-heading"><div><h2 id="assistant-heading">Asisten analitik</h2><p>Tanya pola sesi dan minta saran operasional.</p></div><button type="button" class="icon-button" id="close-chat" aria-label="Tutup asisten"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+          <div class="field model-picker"><label for="ai-provider">Layanan AI</label><select id="ai-provider"><option value="bionic">Bionic · Qwen2.5-VL</option><option value="ollama">Ollama lokal · Qwen3</option></select></div>
+          <div class="ai-connection"><p id="ai-status" class="subtle" role="status">Memeriksa layanan AI…</p><button class="button quiet" id="check-ai" type="button">Periksa lagi</button></div>
+          <div class="assistant-context" id="assistant-context">Membaca periode data…</div>
+          <div class="prompt-list" aria-label="Contoh pertanyaan">
+            <button type="button" class="button secondary" data-question="Ringkas pola sesi pada periode ini.">Ringkas periode</button>
+            <button type="button" class="button secondary" data-question="Jam berapa sesi paling sering mulai? Sebutkan jumlahnya.">Jam mulai terbanyak</button>
+            <button type="button" class="button secondary" data-question="Apa saran praktis untuk pengaturan meja dan pengamatan minggu berikutnya? Beri alasan dari data.">Saran operasional</button>
+          </div>
+          <div id="chat-log" class="chat-log" role="log" aria-label="Percakapan dengan asisten" aria-live="polite" tabindex="0" hidden></div>
+          <form id="chat-form" class="chat-form"><div class="field"><label for="chat-question">Pertanyaan</label><textarea id="chat-question" name="question" maxlength="1200" rows="3" required placeholder="Contoh: Meja mana yang paling sering dipakai?"></textarea></div><div class="chat-actions"><button class="button primary" id="send-chat" type="submit">Kirim pertanyaan</button><span class="subtle">Ringkasan sesi dikirim tanpa gambar.</span></div></form>
+          <button type="button" class="button quiet" id="clear-chat" disabled>Bersihkan percakapan</button>
+          <p id="chat-error" class="inline-error" role="alert" hidden></p>
+        </section>
+      </div>
+    </section>
+
+    <section id="pengaturan" class="page-section" hidden aria-labelledby="settings-heading">
+      <div class="content-panel">
+        <div class="section-heading"><div><h2 id="settings-heading">Pengaturan kamera</h2><p>Setiap kamera punya zona, mode, dan riwayat sendiri.</p></div><button class="button primary" id="show-add-camera" type="button" aria-controls="add-camera" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Tambah kamera</button></div>
+        <p class="subtle display-link"><a href="/display" target="_blank" rel="noopener">Buka layar informasi pengunjung</a> · Atur lantai dan permukaan meja melalui Atur zona.</p>
+        <form id="add-camera" class="add-camera-form" aria-labelledby="camera-form-title" hidden>
+          <h3 id="camera-form-title">Daftarkan sumber kamera</h3>
+          <div class="edit-source" id="edit-source" hidden>
+            <p id="current-source" class="subtle"></p>
+            <label class="box-label"><input id="replace-camera-source" type="checkbox"> Ubah sumber atau backend kamera</label>
+            <p id="replace-camera-note" class="subtle" hidden>Setelah mengganti posisi atau sumber kamera, periksa kembali zona meja.</p>
+          </div>
+          <div class="add-camera-fields">
+            <div class="field"><label for="camera-name">Nama kamera</label><input id="camera-name" name="name" maxlength="50" required placeholder="Contoh: Teras belakang"></div>
+            <div class="field" id="camera-type-field"><label for="camera-source-type">Jenis sumber</label><select id="camera-source-type"><option value="usb">Webcam USB atau virtual</option><option value="network">HP/CCTV satu jaringan</option><option value="bluetooth">Bluetooth PAN</option></select></div>
+            <div class="field" id="camera-index-field"><label for="camera-source-index">Indeks webcam</label><input id="camera-source-index" type="number" min="0" max="99" step="1" required aria-describedby="camera-source-hint"><span id="camera-source-hint" class="subtle">Pilih dari hasil pindai atau masukkan indeks secara manual.</span></div>
+            <div class="field" id="camera-stream-field" hidden><label for="camera-source-url">URL stream video</label><input id="camera-source-url" type="url" maxlength="512" placeholder="rtsp://192.168.1.20/stream" aria-describedby="camera-stream-hint" disabled autocomplete="off" spellcheck="false"><span id="camera-stream-hint" class="subtle">Salin URL video langsung (RTSP, RTSPS, HTTP, atau HTTPS) dari aplikasi kamera atau DVR.</span></div>
+            <div class="field" id="camera-backend-field"><label for="camera-new-backend">Backend webcam</label><select id="camera-new-backend"><option value="auto">Otomatis</option><option value="dshow">DirectShow</option><option value="msmf">MSMF</option><option value="any">Bawaan OpenCV</option></select></div>
+            <div class="field"><label for="camera-new-mode">Mode</label><select id="camera-new-mode"><option value="presence">Presence</option><option value="pose">Pose ketat</option><option value="hybrid">Hybrid</option></select></div>
+          </div>
+          <div class="camera-source-help" id="camera-discovery">
+            <div class="field"><label for="discovered-camera">Perangkat video Windows</label><select id="discovered-camera" disabled><option value="">Pilih perangkat</option></select></div>
+            <button class="button secondary" type="button" id="scan-cameras">Pindai ulang</button>
+            <p id="scan-result" class="subtle" role="status"></p>
+          </div>
+          <div class="camera-source-help" id="network-discovery" hidden>
+            <p>Hubungkan HP atau CCTV dan PC ke router yang sama. Aktifkan ONVIF di CCTV atau mulai stream dari aplikasi kamera HP.</p>
+            <div class="field"><label for="discovered-network-camera">Sumber video jaringan</label><select id="discovered-network-camera" disabled><option value="">Masukkan URL manual</option></select></div>
+            <button class="button secondary" type="button" id="scan-network-cameras">Pindai jaringan</button>
+            <p id="network-scan-result" class="subtle" role="status"></p>
+            <div class="onvif-login" id="onvif-login" hidden>
+              <div class="field"><label for="onvif-username">Pengguna ONVIF</label><input id="onvif-username" maxlength="128" autocomplete="off"></div>
+              <div class="field"><label for="onvif-password">Kata sandi ONVIF</label><input id="onvif-password" type="password" maxlength="256" autocomplete="off"></div>
+              <p class="subtle">Isi akun ONVIF jika diminta perangkat. Dashboard akan mengambil URL stream dari profil video kamera.</p>
+            </div>
+          </div>
+          <div class="camera-source-help" id="bluetooth-discovery" hidden>
+            <p>Aktifkan Bluetooth di Windows dan buat perangkat dapat ditemukan. Konfirmasikan pemasangan saat Windows menampilkan permintaan.</p>
+            <div class="field"><label for="discovered-bluetooth">Perangkat Bluetooth</label><select id="discovered-bluetooth" disabled><option value="">Pilih perangkat</option></select></div>
+            <button class="button secondary" id="scan-bluetooth" type="button">Pindai Bluetooth</button>
+            <button class="button secondary" id="pair-bluetooth" type="button" disabled>Pasangkan</button>
+            <p id="bluetooth-status" class="subtle" role="status"></p>
+            <p class="subtle">Untuk video, sambungkan perangkat yang mendukung PAN lewat <a href="ms-settings:bluetooth">pengaturan Bluetooth Windows</a>, lalu isi URL stream.</p>
+          </div>
+          <div class="add-camera-actions"><label class="box-label"><input id="camera-start-on-add" type="checkbox" checked> Mulai kamera setelah disimpan</label><button class="button quiet" type="button" id="cancel-add-camera">Batal</button><button class="button primary" type="submit" id="save-new-camera">Simpan kamera</button></div>
+          <p class="inline-error" id="add-camera-error" role="alert" hidden></p>
+        </form>
+        <div id="settings-cameras"></div>
+        <p id="settings-empty" class="subtle" hidden>Belum ada kamera. Gunakan Tambah kamera untuk mendaftarkan perangkat.</p>
+        <nav id="settings-pagination" class="pagination" aria-label="Halaman daftar kamera" hidden><p class="subtle" id="settings-page" role="status"></p><div><button id="settings-prev" class="button secondary" type="button">Sebelumnya</button><button id="settings-next" class="button secondary" type="button">Berikutnya</button></div></nav>
+        <div class="mode-guide"><h3>Memilih mode yang sesuai</h3><dl><div><dt>Presence</dt><dd>Menghitung orang yang berada dalam zona. Sesuai untuk kamera dari atas.</dd></div><div><dt>Pose ketat</dt><dd>Hanya menghitung duduk yang terkonfirmasi. Sesuai ketika posisi tubuh terlihat jelas.</dd></div><div><dt>Hybrid</dt><dd>Memakai pose dengan toleransi singkat saat keypoint hilang, setelah duduk terkonfirmasi.</dd></div></dl><p>Mengganti mode menutup sesi yang sedang berjalan pada kamera tersebut dan memulai pemantauan kembali.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="zone-dialog" aria-labelledby="zone-title" class="zone-dialog">
+    <div class="dialog-heading"><div><h2 id="zone-title">Atur zona meja</h2><p>Lingkupi area kursi tempat customer berada.</p></div><button class="icon-button" id="zone-close" aria-label="Tutup pengaturan zona"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="zone-layout"><div class="zone-image-pane"><div class="zone-instruction" id="zone-instruction">Pilih zona untuk menggeser titik, atau tambah meja baru.</div><canvas id="zone-canvas" width="1280" height="720" tabindex="0" aria-label="Editor zona meja. Titik juga bisa diubah dengan kolom koordinat di sebelahnya."></canvas><p class="subtle">Gambar dibekukan selama pengaturan. Pemantauan memakai zona lama sampai Anda menyimpan.</p></div>
+      <div class="zone-controls"><div class="zone-control-top"><h3>Daftar meja</h3><button class="button quiet" id="zone-add"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Tambah</button></div><div id="zone-list" class="zone-list"></div><div class="field"><label for="zone-name">Nama meja</label><input id="zone-name" maxlength="40" autocomplete="off"></div><div class="field"><label for="zone-floor">Lantai atau area</label><input id="zone-floor" maxlength="40" placeholder="Contoh: Lantai 1"></div>
+<div class="field"><label for="zone-area">Area yang diedit</label><select id="zone-area"><option value="points">Area kursi</option><option value="surface">Permukaan meja</option></select></div>
+<div class="zone-edit-actions"><button class="button secondary" id="zone-draw">Gambar ulang area</button><button class="button quiet" id="zone-clear-surface">Hapus permukaan</button></div>
+<div class="field"><label for="zone-away">Jeda setelah kursi kosong (detik)</label><input id="zone-away" type="number" min="15" max="900" value="180" step="1"><span class="subtle">Pemantauan dan pemeriksaan permukaan berjalan otomatis setelah zona disimpan.</span></div>
+<div class="field"><label for="zone-point">Titik yang dipilih</label><select id="zone-point"></select></div><div class="coordinate-fields"><div class="field"><label for="zone-x">Posisi X (0–1)</label><input type="number" min="0" max="1" step="0.001" id="zone-x"></div><div class="field"><label for="zone-y">Posisi Y (0–1)</label><input type="number" min="0" max="1" step="0.001" id="zone-y"></div></div><button class="button secondary" id="zone-finish">Selesaikan zona</button><div class="zone-edit-actions"><button class="button quiet" id="zone-undo">Urungkan</button><button class="button danger-quiet" id="zone-delete">Hapus meja</button></div><p id="zone-error" class="inline-error" role="alert" hidden></p></div>
+    </div><div class="dialog-footer"><p>Salinan zona sebelumnya disimpan otomatis.</p><button class="button primary" id="zone-save"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Simpan zona</button></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

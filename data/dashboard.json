@@ -1,0 +1,71 @@
+{
+  "modes": {
+    "cam5": "presence",
+    "cam9": "presence",
+    "cam10": "presence"
+  },
+  "extra_cameras": [
+    {
+      "ID": "cam5",
+      "NAME": "k1",
+      "SOURCE": "0",
+      "OVERRIDES": {
+        "CAM_BACKEND": "msmf",
+        "MODE": "presence"
+      }
+    },
+    {
+      "ID": "cam9",
+      "NAME": "k3",
+      "SOURCE": "2",
+      "OVERRIDES": {
+        "CAM_BACKEND": "any",
+        "MODE": "presence"
+      }
+    },
+    {
+      "ID": "cam10",
+      "NAME": "k2",
+      "SOURCE": "1",
+      "OVERRIDES": {
+        "CAM_BACKEND": "msmf",
+        "MODE": "presence"
+      }
+    }
+  ],
+  "camera_edits": {},
+  "removed_cameras": {
+    "cam4": {
+      "name": "k45",
+      "sessions_csv": "sessions.csv"
+    },
+    "cam3": {
+      "name": "k4",
+      "sessions_csv": "sessions.csv"
+    },
+    "cam0": {
+      "name": "Kamera 1",
+      "sessions_csv": "sessions.csv"
+    },
+    "cam1": {
+      "name": "Kamera 2",
+      "sessions_csv": "sessions.csv"
+    },
+    "cam2": {
+      "name": "k3",
+      "sessions_csv": "sessions.csv"
+    },
+    "cam7": {
+      "name": "k3",
+      "sessions_csv": "sessions.csv"
+    },
+    "cam8": {
+      "name": "k3",
+      "sessions_csv": "sessions.csv"
+    },
+    "cam6": {
+      "name": "k2",
+      "sessions_csv": "sessions.csv"
+    }
+  }
+}

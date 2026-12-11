@@ -1,0 +1,493 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T06:36:35.597Z",
+  "title": "Design System: Cafe Monitor",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Action Green",
+        "tonalRamp": [
+          "oklch(15% 0.025 174.4)",
+          "oklch(25% 0.041 174.4)",
+          "oklch(35% 0.058 174.4)",
+          "oklch(45% 0.066 174.4)",
+          "oklch(55% 0.066 174.4)",
+          "oklch(67% 0.061 174.4)",
+          "oklch(81% 0.035 174.4)",
+          "oklch(95% 0.009 174.4)"
+        ]
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "Deep Action Green",
+        "tonalRamp": [
+          "oklch(15% 0.022 174.4)",
+          "oklch(25% 0.037 174.4)",
+          "oklch(35% 0.052 174.4)",
+          "oklch(45% 0.059 174.4)",
+          "oklch(55% 0.059 174.4)",
+          "oklch(67% 0.054 174.4)",
+          "oklch(81% 0.031 174.4)",
+          "oklch(95% 0.008 174.4)"
+        ]
+      },
+      "rail": {
+        "role": "primary",
+        "displayName": "Rail Green",
+        "tonalRamp": [
+          "oklch(15% 0.017 171.8)",
+          "oklch(25% 0.029 171.8)",
+          "oklch(35% 0.040 171.8)",
+          "oklch(45% 0.046 171.8)",
+          "oklch(55% 0.046 171.8)",
+          "oklch(67% 0.042 171.8)",
+          "oklch(81% 0.024 171.8)",
+          "oklch(95% 0.006 171.8)"
+        ]
+      },
+      "rail-text": {
+        "role": "neutral",
+        "displayName": "Rail Text",
+        "tonalRamp": [
+          "oklch(15% 0.008 166.0)",
+          "oklch(25% 0.013 166.0)",
+          "oklch(35% 0.019 166.0)",
+          "oklch(45% 0.021 166.0)",
+          "oklch(55% 0.021 166.0)",
+          "oklch(67% 0.019 166.0)",
+          "oklch(81% 0.011 166.0)",
+          "oklch(95% 0.003 166.0)"
+        ]
+      },
+      "rail-hover": {
+        "role": "primary",
+        "displayName": "Rail Hover",
+        "tonalRamp": [
+          "oklch(15% 0.020 168.2)",
+          "oklch(25% 0.033 168.2)",
+          "oklch(35% 0.046 168.2)",
+          "oklch(45% 0.053 168.2)",
+          "oklch(55% 0.053 168.2)",
+          "oklch(67% 0.049 168.2)",
+          "oklch(81% 0.028 168.2)",
+          "oklch(95% 0.007 168.2)"
+        ]
+      },
+      "rail-current": {
+        "role": "primary",
+        "displayName": "Rail Current",
+        "tonalRamp": [
+          "oklch(15% 0.020 167.7)",
+          "oklch(25% 0.034 167.7)",
+          "oklch(35% 0.047 167.7)",
+          "oklch(45% 0.054 167.7)",
+          "oklch(55% 0.054 167.7)",
+          "oklch(67% 0.050 167.7)",
+          "oklch(81% 0.029 167.7)",
+          "oklch(95% 0.008 167.7)"
+        ]
+      },
+      "selected": {
+        "role": "primary",
+        "displayName": "Selected Sage",
+        "tonalRamp": [
+          "oklch(15% 0.004 158.8)",
+          "oklch(25% 0.007 158.8)",
+          "oklch(35% 0.009 158.8)",
+          "oklch(45% 0.011 158.8)",
+          "oklch(55% 0.011 158.8)",
+          "oklch(67% 0.010 158.8)",
+          "oklch(81% 0.006 158.8)",
+          "oklch(95% 0.001 158.8)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Green Ink",
+        "tonalRamp": [
+          "oklch(15% 0.012 165.9)",
+          "oklch(25% 0.020 165.9)",
+          "oklch(35% 0.027 165.9)",
+          "oklch(45% 0.031 165.9)",
+          "oklch(55% 0.031 165.9)",
+          "oklch(67% 0.029 165.9)",
+          "oklch(81% 0.017 165.9)",
+          "oklch(95% 0.004 165.9)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Green Ink",
+        "tonalRamp": [
+          "oklch(15% 0.009 162.4)",
+          "oklch(25% 0.016 162.4)",
+          "oklch(35% 0.022 162.4)",
+          "oklch(45% 0.025 162.4)",
+          "oklch(55% 0.025 162.4)",
+          "oklch(67% 0.023 162.4)",
+          "oklch(81% 0.013 162.4)",
+          "oklch(95% 0.003 162.4)"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Grey-Green Ground",
+        "tonalRamp": [
+          "oklch(15% 0.001 145.5)",
+          "oklch(25% 0.002 145.5)",
+          "oklch(35% 0.003 145.5)",
+          "oklch(45% 0.003 145.5)",
+          "oklch(55% 0.003 145.5)",
+          "oklch(67% 0.003 145.5)",
+          "oklch(81% 0.002 145.5)",
+          "oklch(95% 0.000 145.5)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "White Surface",
+        "tonalRamp": [
+          "oklch(15% 0.000 0.0)",
+          "oklch(25% 0.000 0.0)",
+          "oklch(35% 0.000 0.0)",
+          "oklch(45% 0.000 0.0)",
+          "oklch(55% 0.000 0.0)",
+          "oklch(67% 0.000 0.0)",
+          "oklch(81% 0.000 0.0)",
+          "oklch(95% 0.000 0.0)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Pale Green Line",
+        "tonalRamp": [
+          "oklch(15% 0.004 153.7)",
+          "oklch(25% 0.007 153.7)",
+          "oklch(35% 0.010 153.7)",
+          "oklch(45% 0.012 153.7)",
+          "oklch(55% 0.012 153.7)",
+          "oklch(67% 0.011 153.7)",
+          "oklch(81% 0.006 153.7)",
+          "oklch(95% 0.002 153.7)"
+        ]
+      },
+      "video-stage": {
+        "role": "neutral",
+        "displayName": "Video Green-Black",
+        "tonalRamp": [
+          "oklch(15% 0.010 165.2)",
+          "oklch(25% 0.016 165.2)",
+          "oklch(35% 0.022 165.2)",
+          "oklch(45% 0.026 165.2)",
+          "oklch(55% 0.026 165.2)",
+          "oklch(67% 0.023 165.2)",
+          "oklch(81% 0.013 165.2)",
+          "oklch(95% 0.004 165.2)"
+        ]
+      },
+      "free": {
+        "role": "status",
+        "displayName": "Leaf Green",
+        "tonalRamp": [
+          "oklch(15% 0.047 134.9)",
+          "oklch(25% 0.079 134.9)",
+          "oklch(35% 0.110 134.9)",
+          "oklch(45% 0.126 134.9)",
+          "oklch(55% 0.126 134.9)",
+          "oklch(67% 0.116 134.9)",
+          "oklch(81% 0.067 134.9)",
+          "oklch(95% 0.018 134.9)"
+        ]
+      },
+      "free-bg": {
+        "role": "status",
+        "displayName": "Pale Leaf Green",
+        "tonalRamp": [
+          "oklch(15% 0.007 125.8)",
+          "oklch(25% 0.012 125.8)",
+          "oklch(35% 0.017 125.8)",
+          "oklch(45% 0.020 125.8)",
+          "oklch(55% 0.020 125.8)",
+          "oklch(67% 0.018 125.8)",
+          "oklch(81% 0.010 125.8)",
+          "oklch(95% 0.003 125.8)"
+        ]
+      },
+      "busy": {
+        "role": "status",
+        "displayName": "Brick Red",
+        "tonalRamp": [
+          "oklch(15% 0.048 27.7)",
+          "oklch(25% 0.080 27.7)",
+          "oklch(35% 0.112 27.7)",
+          "oklch(45% 0.128 27.7)",
+          "oklch(55% 0.128 27.7)",
+          "oklch(67% 0.117 27.7)",
+          "oklch(81% 0.067 27.7)",
+          "oklch(95% 0.018 27.7)"
+        ]
+      },
+      "busy-bg": {
+        "role": "status",
+        "displayName": "Pale Brick Red",
+        "tonalRamp": [
+          "oklch(15% 0.005 34.3)",
+          "oklch(25% 0.009 34.3)",
+          "oklch(35% 0.012 34.3)",
+          "oklch(45% 0.014 34.3)",
+          "oklch(55% 0.014 34.3)",
+          "oklch(67% 0.013 34.3)",
+          "oklch(81% 0.007 34.3)",
+          "oklch(95% 0.002 34.3)"
+        ]
+      },
+      "warn": {
+        "role": "status",
+        "displayName": "Amber",
+        "tonalRamp": [
+          "oklch(15% 0.038 73.0)",
+          "oklch(25% 0.063 73.0)",
+          "oklch(35% 0.088 73.0)",
+          "oklch(45% 0.101 73.0)",
+          "oklch(55% 0.101 73.0)",
+          "oklch(67% 0.092 73.0)",
+          "oklch(81% 0.053 73.0)",
+          "oklch(95% 0.014 73.0)"
+        ]
+      },
+      "warn-bg": {
+        "role": "status",
+        "displayName": "Pale Amber",
+        "tonalRamp": [
+          "oklch(15% 0.012 83.7)",
+          "oklch(25% 0.021 83.7)",
+          "oklch(35% 0.029 83.7)",
+          "oklch(45% 0.033 83.7)",
+          "oklch(55% 0.033 83.7)",
+          "oklch(67% 0.030 83.7)",
+          "oklch(81% 0.017 83.7)",
+          "oklch(95% 0.005 83.7)"
+        ]
+      },
+      "offline": {
+        "role": "status",
+        "displayName": "Offline Grey-Green",
+        "tonalRamp": [
+          "oklch(15% 0.009 156.2)",
+          "oklch(25% 0.015 156.2)",
+          "oklch(35% 0.021 156.2)",
+          "oklch(45% 0.024 156.2)",
+          "oklch(55% 0.024 156.2)",
+          "oklch(67% 0.022 156.2)",
+          "oklch(81% 0.013 156.2)",
+          "oklch(95% 0.003 156.2)"
+        ]
+      },
+      "offline-bg": {
+        "role": "status",
+        "displayName": "Pale Offline Grey-Green",
+        "tonalRamp": [
+          "oklch(15% 0.002 145.5)",
+          "oklch(25% 0.003 145.5)",
+          "oklch(35% 0.004 145.5)",
+          "oklch(45% 0.005 145.5)",
+          "oklch(55% 0.005 145.5)",
+          "oklch(67% 0.005 145.5)",
+          "oklch(81% 0.003 145.5)",
+          "oklch(95% 0.001 145.5)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Primary page titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Supporting text, context, and descriptions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels and compact filter controls."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Standard action labels."
+      },
+      "badge": {
+        "displayName": "Badge",
+        "purpose": "Short occupancy and monitoring labels."
+      },
+      "table-name": {
+        "displayName": "Table Name",
+        "purpose": "Primary identifier in a table row."
+      },
+      "table-timer": {
+        "displayName": "Table Timer",
+        "purpose": "Tabular elapsed time in a table row."
+      }
+    },
+    "shadows": [
+      {
+        "name": "zone-dialog",
+        "value": "0 24px 80px rgb(15 38 25 / .24)",
+        "purpose": "Lifts the zone editor above the scrim."
+      },
+      {
+        "name": "toast",
+        "value": "0 8px 32px rgb(19 42 27 / .18)",
+        "purpose": "Separates transient feedback from underlying content."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control-color-transition",
+        "value": "140ms ease",
+        "purpose": "Changes standard button, input, and select colors or borders."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "none",
+        "purpose": "Suppresses transitions and animations when reduced motion is requested."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile-max",
+        "value": "650px"
+      },
+      {
+        "name": "icon-rail-max",
+        "value": "850px"
+      },
+      {
+        "name": "narrow-workspace-max",
+        "value": "1150px"
+      },
+      {
+        "name": "wide-workspace-min",
+        "value": "1720px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Runs the most prominent action in its context.",
+      "html": "<button class=\"ds-button-primary\" type=\"button\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m8 5 11 7-11 7Z\"/></svg><span>Mulai semua</span></button>",
+      "css": ".ds-button-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 10px 15px; border: 1px solid transparent; border-radius: var(--small-radius, 8px); font: 650 .875rem/1.4 Manrope, system-ui, sans-serif; white-space: nowrap; cursor: pointer; transition: background-color 140ms, border-color 140ms, color 140ms; background: var(--accent, #356f60); color: var(--surface, #fff); }\n.ds-button-primary:hover:not(:disabled) { background: var(--accent-hover, #285b4e); }\n.ds-button-primary:focus-visible { outline: 3px solid var(--accent, #356f60); outline-offset: 3px; }\n.ds-button-primary:disabled { opacity: .55; cursor: default; }\n@media (prefers-reduced-motion: reduce) { .ds-button-primary { transition: none; } }"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Handles supporting actions such as CSV export.",
+      "html": "<button class=\"ds-button-secondary\" type=\"button\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4\"/></svg><span>Unduh CSV</span></button>",
+      "css": ".ds-button-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 10px 15px; border: 1px solid transparent; border-radius: var(--small-radius, 8px); font: 650 .875rem/1.4 Manrope, system-ui, sans-serif; white-space: nowrap; cursor: pointer; transition: background-color 140ms, border-color 140ms, color 140ms; background: var(--surface, #fff); color: var(--ink, #253a31); border-color: var(--line, #dce4de); }\n.ds-button-secondary:hover:not(:disabled) { background: #edf2ee; border-color: #bacbc0; }\n.ds-button-secondary:focus-visible { outline: 3px solid var(--accent, #356f60); outline-offset: 3px; }\n.ds-button-secondary:disabled { opacity: .55; cursor: default; }\n@media (prefers-reduced-motion: reduce) { .ds-button-secondary { transition: none; } }"
+    },
+    {
+      "name": "Quiet button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Places a contextual action alongside other controls.",
+      "html": "<button class=\"ds-button-quiet\" type=\"button\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 5 14 2-3 12-11-3Z\"/><path d=\"M3 3h4v4H3zm14 2h4v4h-4zm-3 12h4v4h-4zM3 14h4v4H3z\"/></svg><span>Atur zona</span></button>",
+      "css": ".ds-button-quiet { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 10px 15px; border: 1px solid transparent; border-radius: var(--small-radius, 8px); font: 650 .875rem/1.4 Manrope, system-ui, sans-serif; white-space: nowrap; cursor: pointer; transition: background-color 140ms, border-color 140ms, color 140ms; background: transparent; color: var(--muted, #5b6c63); }\n.ds-button-quiet:hover:not(:disabled) { background: #e9efea; color: var(--ink, #253a31); }\n.ds-button-quiet:focus-visible { outline: 3px solid var(--accent, #356f60); outline-offset: 3px; }\n.ds-button-quiet:disabled { opacity: .55; cursor: default; }\n@media (prefers-reduced-motion: reduce) { .ds-button-quiet { transition: none; } }"
+    },
+    {
+      "name": "Quiet danger button",
+      "kind": "button",
+      "refersTo": "button-danger-quiet",
+      "description": "Signals destructive actions in the zone editor.",
+      "html": "<button class=\"ds-button-danger-quiet\" type=\"button\">Hapus meja</button>",
+      "css": ".ds-button-danger-quiet { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 10px 15px; border: 1px solid transparent; border-radius: var(--small-radius, 8px); font: 650 .875rem/1.4 Manrope, system-ui, sans-serif; white-space: nowrap; cursor: pointer; transition: background-color 140ms, border-color 140ms, color 140ms; background: transparent; color: var(--busy, #a6473e); }\n.ds-button-danger-quiet:hover:not(:disabled) { background: var(--busy-bg, #faeeeb); }\n.ds-button-danger-quiet:focus-visible { outline: 3px solid var(--accent, #356f60); outline-offset: 3px; }\n.ds-button-danger-quiet:disabled { opacity: .55; cursor: default; }\n@media (prefers-reduced-motion: reduce) { .ds-button-danger-quiet { transition: none; } }"
+    },
+    {
+      "name": "Labeled fields",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Native text and select controls with visible labels.",
+      "html": "<div class=\"ds-fields\"><label class=\"ds-field\">Nama meja<input type=\"text\" maxlength=\"40\" autocomplete=\"off\"></label><label class=\"ds-field\">Mode pemantauan<select><option>Presence</option><option>Pose ketat</option><option>Hybrid</option></select></label></div>",
+      "css": ".ds-fields { display: flex; gap: 18px; flex-wrap: wrap; }\n.ds-field { display: flex; flex-direction: column; gap: 7px; min-width: 140px; font: 650 .875rem Manrope, system-ui, sans-serif; color: var(--muted, #5b6c63); }\n.ds-field :is(input, select) { min-height: 42px; box-sizing: border-box; padding: 9px 12px; border: 1px solid #bdccc1; border-radius: 7px; color: var(--ink, #253a31); background: var(--surface, #fff); font: 400 .875rem Manrope, system-ui, sans-serif; transition: background-color 140ms, border-color 140ms, color 140ms; }\n.ds-field select { appearance: none; padding-right: 34px; background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235b6c63' stroke-width='1.5'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E\"); background-repeat: no-repeat; background-position: right 12px center; }\n.ds-field :is(input, select):hover { border-color: #87a18f; }\n.ds-field :is(input, select):focus-visible { outline: 3px solid var(--accent, #356f60); outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .ds-field :is(input, select) { transition: none; } }"
+    },
+    {
+      "name": "Rail navigation",
+      "kind": "nav",
+      "refersTo": "nav-current",
+      "description": "Labeled navigation links on the green rail with a distinct current page.",
+      "html": "<nav class=\"ds-rail\" aria-label=\"Navigasi utama\"><a class=\"ds-nav-link\" href=\"#pantauan\" aria-current=\"page\"><svg width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"6\" width=\"13\" height=\"12\" rx=\"3\"/><path d=\"m16 10 5-3v10l-5-3\"/></svg>Pantauan</a><a class=\"ds-nav-link\" href=\"#riwayat\"><svg width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l3 2\"/></svg>Riwayat sesi</a><a class=\"ds-nav-link\" href=\"#pengaturan\"><svg width=\"21\" height=\"21\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7h16M4 17h16\"/><circle cx=\"9\" cy=\"7\" r=\"3\"/><circle cx=\"15\" cy=\"17\" r=\"3\"/></svg>Pengaturan</a></nav>",
+      "css": ".ds-rail { display: flex; flex-direction: column; gap: 8px; width: 188px; box-sizing: border-box; padding: 18px; background: var(--rail, #24483d); }\n.ds-nav-link { display: flex; align-items: center; gap: 12px; min-height: 48px; box-sizing: border-box; padding: 12px 14px; border-radius: 8px; color: var(--rail-text, #c8d9d1); font: 550 .9375rem Manrope, system-ui, sans-serif; text-decoration: none; transition: background-color 140ms, border-color 140ms, color 140ms; }\n.ds-nav-link:hover { background: #30594a; color: #fff; }\n.ds-nav-link[aria-current=\"page\"] { background: #3b6555; color: #fff; }\n.ds-nav-link:focus-visible { outline: 3px solid var(--accent, #356f60); outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .ds-nav-link { transition: none; } }"
+    },
+    {
+      "name": "Status badges",
+      "kind": "chip",
+      "refersTo": "badge-free",
+      "description": "Read-only text badges for occupancy, review, and offline states.",
+      "html": "<div class=\"ds-badges\"><span class=\"ds-badge ds-badge-free\">Kosong</span><span class=\"ds-badge ds-badge-occupied\">Terisi</span><span class=\"ds-badge ds-badge-review\">Memeriksa</span><span class=\"ds-badge ds-badge-review\">Belum yakin</span><span class=\"ds-badge ds-badge-offline\">Tidak dipantau</span></div>",
+      "css": ".ds-badges { display: flex; gap: 8px; flex-wrap: wrap; }\n.ds-badge { display: inline-flex; align-items: center; gap: 6px; width: max-content; padding: 3px 7px; border-radius: 5px; font: 600 .875rem/1.4 Manrope, system-ui, sans-serif; white-space: nowrap; }\n.ds-badge-free { background: var(--free-bg, #eff5e7); color: var(--free, #447521); }\n.ds-badge-occupied { background: var(--busy-bg, #faeeeb); color: var(--busy, #a6473e); }\n.ds-badge-review { background: var(--warn-bg, #fff3dc); color: var(--warn, #8a5d16); }\n.ds-badge-offline { background: #edf0ed; color: #59685e; }"
+    },
+    {
+      "name": "Table filter",
+      "kind": "chip",
+      "refersTo": "filter-selected",
+      "description": "Compact, selectable buttons that narrow the occupancy list.",
+      "html": "<div class=\"ds-filter-group\" role=\"group\" aria-label=\"Filter status meja\"><button class=\"ds-filter\" type=\"button\" aria-pressed=\"true\">Semua</button><button class=\"ds-filter\" type=\"button\" aria-pressed=\"false\">Kosong</button><button class=\"ds-filter\" type=\"button\" aria-pressed=\"false\">Terisi</button></div>",
+      "css": ".ds-filter-group { display: flex; gap: 5px; flex-wrap: wrap; }\n.ds-filter { min-height: 34px; padding: 7px 10px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--muted, #5b6c63); font: 650 .875rem Manrope, system-ui, sans-serif; cursor: pointer; transition: background-color 140ms, border-color 140ms, color 140ms; }\n.ds-filter:hover { background: var(--ground, #f4f6f4); }\n.ds-filter[aria-pressed=\"true\"] { background: var(--selected, #e9f1ec); color: var(--accent, #356f60); border-color: #bed3c6; }\n.ds-filter:focus-visible { outline: 3px solid var(--accent, #356f60); outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .ds-filter { transition: none; } }"
+    },
+    {
+      "name": "Selected table row",
+      "kind": "custom",
+      "refersTo": "table-row-selected",
+      "description": "A selected table shows its badge, elapsed time, and a visible note when paused.",
+      "html": "<button class=\"ds-table-row ds-row-paused\" type=\"button\" aria-pressed=\"true\" aria-label=\"T1, Kamera 1, Terisi, pemantauan dijeda\"><span><span class=\"ds-table-name\">T1</span><span class=\"ds-table-meta\">Pemantauan dijeda</span></span><span class=\"ds-table-state\"><span class=\"ds-badge ds-badge-occupied\">Terisi</span><span class=\"ds-table-timer\">00:12:37</span></span></button>",
+      "css": ".ds-table-row { display: flex; justify-content: space-between; gap: 12px; width: 100%; max-width: 304px; min-height: 95px; padding: 14px 12px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--ink, #253a31); font-family: Manrope, system-ui, sans-serif; text-align: left; cursor: pointer; transition: background-color 140ms, border-color 140ms, color 140ms; }\n.ds-table-row:hover { background: #f4f7f4; }\n.ds-table-row[aria-pressed=\"true\"] { background: var(--selected, #e9f1ec); border-color: #92b19e; }\n.ds-table-row:focus-visible { outline: 3px solid var(--accent, #356f60); outline-offset: 3px; }\n.ds-table-name { display: block; max-width: 150px; font-size: 1.0625rem; line-height: 1.4; font-weight: 750; overflow-wrap: anywhere; }\n.ds-table-meta { display: block; margin-top: 7px; color: var(--muted, #5b6c63); font-size: .75rem; }\n.ds-table-state { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; flex-shrink: 0; }\n.ds-table-timer { font-size: .875rem; font-weight: 650; font-variant-numeric: tabular-nums; }\n.ds-badge { display: inline-flex; align-items: center; gap: 6px; width: max-content; padding: 3px 7px; border-radius: 5px; font: 600 .875rem/1.4 Manrope, system-ui, sans-serif; white-space: nowrap; }\n.ds-badge-free { background: var(--free-bg, #eff5e7); color: var(--free, #447521); }\n.ds-badge-occupied { background: var(--busy-bg, #faeeeb); color: var(--busy, #a6473e); }\n.ds-badge-review { background: var(--warn-bg, #fff3dc); color: var(--warn, #8a5d16); }\n.ds-badge-offline { background: #edf0ed; color: #59685e; }\n@media (max-width: 850px) { .ds-table-name { font-size: 1rem; } .ds-table-row .ds-badge { font-size: .8125rem; } }\n@media (max-width: 650px) { .ds-table-row { align-items: center; min-height: 44px; padding: 7px 9px; } .ds-table-name { max-width: none; } .ds-table-meta { display: none; } .ds-row-paused .ds-table-meta { display: block; margin-top: 3px; } .ds-table-state { flex-direction: row; align-items: center; gap: 8px; } .ds-table-timer { min-width: 4.5em; text-align: right; } }\n@media (prefers-reduced-motion: reduce) { .ds-table-row { transition: none; } }"
+    },
+    {
+      "name": "Camera card",
+      "kind": "card",
+      "refersTo": "camera-card",
+      "description": "A camera's connection phase and frame or its real loading state.",
+      "html": "<article class=\"ds-camera-card\" aria-label=\"Kamera 1\"><header class=\"ds-camera-header\"><h3 class=\"ds-camera-title\">Kamera 1</h3><span class=\"ds-camera-phase\">Memuat kamera…</span></header><div class=\"ds-video-stage\"><svg width=\"36\" height=\"36\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"6\" width=\"13\" height=\"12\" rx=\"3\"/><path d=\"m16 10 5-3v10l-5-3\"/></svg><p>Menyiapkan gambar kamera…</p><small>Model dan webcam sedang dimuat. Status meja akan muncul setelah gambar siap.</small></div></article>",
+      "css": ".ds-camera-card { background: var(--surface, #fff); border: 1px solid var(--line, #dce4de); border-radius: var(--radius, 14px); overflow: hidden; min-width: 0; color: var(--ink, #253a31); font-family: Manrope, system-ui, sans-serif; }\n.ds-camera-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 19px; }\n.ds-camera-title { margin: 0; font-size: 1rem; font-weight: 750; white-space: nowrap; }\n.ds-camera-phase { color: var(--muted, #5b6c63); font-size: .875rem; white-space: nowrap; }\n.ds-video-stage { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; min-height: 180px; box-sizing: border-box; padding: 24px; background: #15251e; color: #d0ded5; text-align: center; }\n.ds-video-stage svg { margin-bottom: 6px; color: #8fa99a; flex-shrink: 0; }\n.ds-video-stage p { margin: 0; max-width: 45ch; font-size: .875rem; line-height: 1.6; }\n.ds-video-stage small { max-width: 48ch; color: #b1c5b8; font-size: .8125rem; line-height: 1.6; }\n@media (max-width: 850px) { .ds-camera-header { padding: 13px; } .ds-camera-phase { font-size: .8125rem; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Table-first monitoring",
+    "overview": "The workspace supports quick checks during cafe operations. A dark green navigation rail frames a light, compact interface. Table names and plain-language statuses carry the first read. The camera provides visual evidence for the selected table.\n\nFine dividers and quiet surfaces keep the changing information easy to spot. Color reinforces status and selection. Manrope, Indonesian labels, and steady numerals keep controls and readings legible across repeated checks.",
+    "keyCharacteristics": [
+      "Dark green navigation and bordered white work surfaces.",
+      "Short Indonesian status labels and tabular durations.",
+      "Camera evidence associated with table selection.",
+      "Compact controls and visible feedback for interrupted monitoring."
+    ],
+    "rules": [
+      {
+        "name": "The Status Label Rule",
+        "body": "Pair status color with visible text. Keep confirmation, uncertainty, pause, and offline states distinct from an empty table.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Numerals Rule",
+        "body": "Use tabular numerals for clocks, FPS, counts, elapsed durations, and numeric history fields when values update or align by column.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do keep Indonesian action labels short and use the same status text across comparable views.",
+      "Do preserve the table list before the camera on mobile and keep the paused label visible in its compact row.",
+      "Do use the matching camera frame and zone outline to support the selected table."
+    ],
+    "donts": [
+      "Don't use badge color alone to communicate occupancy or whether monitoring is available.",
+      "Don't use elevation for routine work surfaces. Reserve visible shadows for transient layers.",
+      "Don't fill camera placeholders with sample imagery. Use the actual feed or an explicit camera state."
+    ]
+  }
+}

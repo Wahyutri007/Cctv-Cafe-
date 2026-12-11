@@ -1,0 +1,6 @@
+# Pasang PyTorch (versi CUDA) LEBIH DULU lewat https://pytorch.org/get-started/locally/
+# lalu jalankan:  pip install -r requirements.txt
+ultralytics
+opencv-python      # BUKAN opencv-python-headless (headless tidak punya jendela)
+numpy
+lap>=0.5.12        # pencocokan track ByteTrack; dipasang di awal agar tidak perlu instal otomatis saat jalan

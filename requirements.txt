@@ -1,0 +1,14 @@
+# Pasang PyTorch (versi CUDA) LEBIH DULU lewat https://pytorch.org/get-started/locally/
+# lalu jalankan: pip install -r requirements.txt
+ultralytics
+opencv-python  # BUKAN opencv-python-headless
+numpy
+lap>=0.5.12  # dependensi pencocokan ByteTrack
+fastapi>=0.115,<1  # dashboard browser lokal
+uvicorn>=0.30,<1  # server lokal
+cv2-enumerate-cameras==1.4.0; sys_platform == "win32"  # daftar perangkat dan indeks pada Windows
+psutil>=5.9,<8  # jaringan lokal aktif
+zeroconf>=0.148,<1  # penemuan stream yang diumumkan dengan mDNS
+defusedxml>=0.7,<1  # pembacaan respons ONVIF
+winrt-Windows.Devices.Enumeration>=4!10.0.28000.2957,<5!0; sys_platform == "win32" and python_version >= "3.11"
+winrt-Windows.Devices.Radios>=4!10.0.28000.2957,<5!0; sys_platform == "win32" and python_version >= "3.11"

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ketersediaan meja · Cafe Monitor</title>
+  <meta name="color-scheme" content="light">
+  <link rel="stylesheet" href="/static/display.css">
+  <script src="/static/display.js" defer></script>
+</head>
+<body>
+  <header class="display-header">
+    <h1>Ketersediaan meja</h1>
+    <div class="display-time"><time id="display-clock"></time><button id="fullscreen" type="button">Layar penuh</button></div>
+  </header>
+  <main>
+    <div class="display-summary"><p><strong id="ready-count">—</strong> meja siap digunakan</p><span id="display-updated" role="status">Menghubungkan pemantauan…</span></div>
+    <p id="ready-announcement" class="ready-announcement" role="status" hidden></p>
+    <div id="display-cameras" class="display-cameras" aria-label="CCTV dan ketersediaan meja per area"></div>
+    <p id="display-empty" class="display-empty" hidden>Informasi meja sedang disiapkan.</p>
+  </main>
+  <footer>
+    <ul class="display-legend" aria-label="Arti status meja">
+      <li><i class="dot ready" aria-hidden="true"></i>Siap digunakan</li>
+      <li><i class="dot occupied" aria-hidden="true"></i>Terisi</li>
+      <li><i class="dot away" aria-hidden="true"></i>Ditinggal sebentar</li>
+      <li><i class="dot dirty" aria-hidden="true"></i>Perlu dibersihkan</li>
+      <li><i class="dot unknown" aria-hidden="true"></i>Belum dapat dipastikan</li>
+    </ul>
+    <p>Cafe Monitor · Silakan pilih meja berstatus siap digunakan.</p>
+  </footer>
+</body>
+</html>

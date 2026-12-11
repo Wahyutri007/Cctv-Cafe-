@@ -1,0 +1,157 @@
+TAHAP 1: WEBCAM, YOLO ASLI, DAN EVALUASI SESI
+
+Menjalankan program di lingkungan yang sudah disiapkan
+----------------------------------------------------
+Jalankan dari folder proyek melalui PowerShell:
+  .\.venv\Scripts\python.exe cafe_monitor.py --check
+  .\.venv\Scripts\python.exe cafe_monitor.py --list-cams
+  .\.venv\Scripts\python.exe cafe_monitor.py --setup
+  .\.venv\Scripts\python.exe cafe_monitor.py
+
+Perintah lama python cafe_monitor.py --setup dan python cafe_monitor.py tetap
+berlaku jika Python yang dipakai sudah memiliki dependensi (misalnya setelah
+mengaktifkan .venv). Python global di komputer ini belum memiliki YOLO/PyTorch;
+pemakaian path .venv di atas tidak memerlukan aktivasi PowerShell.
+
+Penyiapan ulang pada komputer lain
+---------------------------------
+  python -m venv .venv
+Pasang torch dan torchvision memakai perintah dari pemilih instalasi resmi:
+  https://pytorch.org/get-started/locally/
+Kemudian:
+  .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+Lingkungan yang diuji di komputer ini memakai Python 3.14.7, PyTorch
+2.14.1+cu130, torchvision 0.29.1+cu130, Ultralytics 8.4.220, OpenCV 5.1.0,
+lap 0.5.14, dan GPU NVIDIA RTX 3060. Ini hasil pemeriksaan mesin, bukan
+spesifikasi minimum. Dependensi .venv terpisah dari instalasi Python global.
+
+Meja bisa disesuaikan sendiri
+----------------------------
+Tidak ada posisi atau jumlah meja yang di-hardcode. Panduan setup ditampilkan
+di panel sebelah kanan; klik zona hanya di gambar kamera sebelah kiri.
+Lebar pratinjau bisa diubah lewat CONFIG["SETUP_PREVIEW_WIDTH"]. Pada --setup:
+1. Arahkan kamera sesuai posisi pengamatan, tekan SPASI untuk membekukan gambar.
+2. Klik minimal tiga titik mengelilingi area kursi/meja yang ingin dihitung.
+3. Enter atau n untuk menyelesaikan zona. Klik kanan/u membatalkan titik.
+4. Tekan t untuk mengganti nama meja terakhir. Backspace menghapus karakter;
+   ketik nama baru, lalu Enter. ESC membatalkan penggantian nama.
+   Nama harus unik. Input di jendela memakai karakter ASCII, maksimal 40 karakter.
+5. Ulangi untuk meja lain. Tekan d untuk menghapus meja terakhir.
+6. Tekan s untuk menyimpan, q untuk membatalkan.
+
+Zona disimpan dengan koordinat 0-1 di data/tables.json; versi lama disalin
+ke tables.json.bak. Perubahan resolusi dengan bidang pandang/aspek yang sama
+diskalakan otomatis. Kamera bergeser, meja pindah, atau bidang pandang berubah:
+gambar ulang zona. Tidak ada deteksi pergeseran otomatis pada tahap 1.
+
+Gunakan file zona berbeda untuk tata letak yang berbeda, contohnya:
+  .\.venv\Scripts\python.exe cafe_monitor.py --setup --tables teras.json
+  .\.venv\Scripts\python.exe cafe_monitor.py --tables teras.json
+File relatif disimpan di CONFIG["DATA_DIR"]. Nama dan titik juga boleh diubah
+langsung di JSON saat monitor tidak berjalan. Untuk rename meja selain yang
+terakhir lewat GUI, ubah JSON atau gambar ulang zona dalam setup.
+
+Webcam dan sudut kamera
+-----------------------
+Tutup aplikasi Camera/rapat lain sebelum memakai webcam. Pilih --source 1 jika
+webcam berada di indeks lain. CONFIG CAM_BACKEND atau --camera-backend menerima
+auto, dshow, msmf, any. Auto mencoba DSHOW lalu MSMF di Windows bila pembukaan
+backend pertama gagal; bila backend terbuka tetapi gagal membaca frame, pilih
+backend lain secara eksplisit dan periksa izin kamera Windows.
+
+Uji kehadiran dari atas memakai mode bawaan. Uji duduk/berdiri dari kamera
+samping setinggi meja bisa memakai --pose. Mode presence tidak dapat
+membedakan orang berdiri yang masih berada dalam zona.
+
+Prosedur pengamatan manual
+-------------------------
+1. Gunakan zona dan sudut kamera yang sesuai. Jangan menekan p selama evaluasi:
+   jam pada overlay berhenti selama jeda sehingga berbeda dari jam dinding.
+2. Pakai CSV khusus untuk satu rangkaian uji, misalnya:
+   .\.venv\Scripts\python.exe cafe_monitor.py --csv uji_webcam_01.csv
+   File CSV ditambahkan (append), bukan ditimpa. Gunakan nama baru untuk uji baru.
+3. Dengan bantuan pengamat/jam yang sama, catat setiap mulai duduk dan selesai
+   duduk/meninggalkan meja, termasuk kunjungan singkat. Pengamat harus melihat
+   kejadian sebenarnya, jangan menyalin waktu deteksi dari CSV.
+4. Uji meja kosong, kunjungan lebih singkat dari ENTER_SEC, duduk 20-30 detik,
+   lalu keluar dari zona dan tunggu minimal LEAVE_SEC. Ulangi beberapa sesi dan
+   beberapa meja; coba lebih dari satu orang. Jumlah meja bebas.
+5. Biarkan seluruh sesi selesai sebelum q. Sesi dengan catatan program ditutup
+   saat masih duduk bersifat terpotong; evaluator tetap memasukkannya. Hindari
+   sesi terpotong saat mengukur akurasi durasi sesi penuh.
+6. Isi data/ground_truth.csv dengan nama meja yang sama persis dan waktu lokal
+   format YYYY-MM-DD HH:MM:SS (boleh pecahan detik). Contoh baris fiktif:
+   Teras A,2026-11-27 10:00:10,2026-11-27 10:01:10
+   Header: meja,mulai,selesai
+   Catat tanggal selesai berikutnya jika sesi melewati tengah malam.
+7. Gunakan hanya rentang pengamatan yang sama pada kedua CSV. CSV deteksi yang
+   memuat uji lama akan membuat sesi lama dihitung sebagai sesi palsu.
+
+Evaluasi catatan manual
+----------------------
+  .\.venv\Scripts\python.exe evaluate_sessions.py --sessions output/uji_webcam_01.csv --truth data/ground_truth.csv
+
+Lokasi default di blok CONFIG evaluate_sessions.py: output/sessions.csv,
+data/ground_truth.csv, dan output/evaluation.json. Bisa ditimpa dengan
+--sessions, --truth, --report. Tidak ada dependensi pihak ketiga untuk evaluator.
+Template manual awal sengaja kosong; evaluator menolak catatan manual kosong
+agar tidak menghasilkan klaim akurasi dari data yang belum tersedia.
+
+Aturan: pasangan satu-ke-satu per nama meja, diurutkan berdasarkan mulai.
+Pasangan boleh dipilih bila interval waktu tumpang tindih, atau kedua batasnya
+berjarak <= MATCH_TOLERANCE_SEC (bawaan 5 detik; --tolerance-sec menimpanya).
+Algoritme memilih jumlah pasangan terbanyak lalu galat batas terkecil.
+Interval yang hanya bertemu di satu titik tidak dianggap tumpang tindih.
+Toleransi ini bukan ambang lulus akurasi. Interval yang tumpang tindih masih
+bisa cocok walaupun selisihnya besar; periksa galat dan pasangan di laporan.
+
+Laporan terminal dan JSON memuat:
+- selisih mulai, selesai, durasi untuk setiap pasangan (deteksi dikurangi manual);
+- MAE: rata-rata nilai absolut selisih, hanya untuk pasangan yang cocok;
+- jumlah serta rincian sesi palsu (deteksi tanpa pasangan) dan terlewat
+  (catatan manual tanpa pasangan), presisi, dan recall;
+- sesi deteksi yang terpecah hanya cocok sekali; potongan lain menjadi palsu.
+Durasi deteksi memakai durasi_detik bila tersedia karena timestamp monitor
+ditulis sampai detik bulat. Tanpa kolom itu, durasi dihitung dari timestamp.
+Tidak ada pasangan berarti MAE null, bukan nol.
+
+Demo evaluator dengan data fiktif
+--------------------------------
+  .\.venv\Scripts\python.exe evaluate_sessions.py --sessions examples/sessions_demo.csv --truth examples/ground_truth_demo.csv --report output/evaluation_demo.json
+Hasil yang diharapkan: 1 cocok, 1 sesi palsu, 1 sesi terlewat; selisih mulai
++2 detik, selesai +5 detik, durasi +3 detik. Ini uji evaluator dengan jawaban
+yang diketahui, bukan hasil akurasi webcam.
+
+Tes otomatis
+------------
+  .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+Mencakup ambang masuk/keluar, jeda deteksi, timer, jumlah orang maksimum,
+Clock, CSV, setup zona/nama kustom, fallback backend, frame yang dilewati,
+serta pencocokan evaluator dan validasi data. Tes ini tidak memakai webcam
+atau YOLO asli; uji perangkat asli dicatat terpisah di output.
+
+Batas verifikasi
+----------------
+Uji runtime asli pada 27 November 2026: 60 frame webcam 1280x720 berhasil
+diproses YOLO11s dengan CUDA, rata-rata inferensi setelah pemanasan 9,61 ms.
+Tidak ada orang terdeteksi pada uji tersebut, sehingga tracking orang belum
+terbukti. Detail: output/runtime_verification.json. Tidak ada gambar/video
+disimpan oleh uji itu. Rekam/foto monitor tetap hanya lewat tombol r/s.
+
+Akurasi meja, sesi duduk, dan mode pose belum dapat dinyatakan sebelum
+pengamatan berlabel tersedia. Integrasi web, alert, deteksi pergeseran kamera,
+identifikasi pelayan dan analitik baru belum dikerjakan.
+
+Mode beberapa kamera untuk area berbeda tersedia melalui multi_camera.py;
+lihat DUA_WEBCAM.txt. Uji perangkat asli: dua webcam 1280x720 dibuka bersamaan,
+masing-masing memproses 20 frame dengan YOLO11s dan tracker tersendiri pada
+RTX 3060. Rincian ada di output/multi_camera_verification.json. Penggabungan
+sesi meja yang sama dari beberapa sudut belum tersedia.
+
+Pilihan mode sekarang tersedia: presence, pose (ketat), dan hybrid. Jalankan
+multi_camera.py untuk menu pilihan per kamera, atau gunakan --mode dan
+--camera-mode. Penjelasan lengkap ada di DUA_WEBCAM.txt. Uji runtime YOLO11s-pose
+pada kedua webcam menghasilkan 63 dan 92 frame selama sekitar tiga detik per
+kamera; rinciannya di output/mode_runtime_verification.json. Ini membuktikan
+inferensi berjalan, belum membuktikan akurasi klasifikasi duduk/berdiri.
