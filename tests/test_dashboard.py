@@ -113,7 +113,8 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         tables = response.json()["tables"]
         self.assertEqual(tables[0]["status"], "unknown")
-        self.assertEqual(set(tables[0]), {"id", "name", "floor", "status", "label", "reason", "ready_at"})
+        self.assertEqual(set(tables[0]), {"id", "name", "floor", "status", "label", "reason", "ready_at",
+                                         "elapsed", "session_active"})
         public_camera = response.json()["cameras"][0]
         self.assertEqual(public_camera["id"], "cam0")
         self.assertEqual(public_camera["phase"], "stopped")

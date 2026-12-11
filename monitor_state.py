@@ -25,6 +25,7 @@ def snapshot(tables, people, now, fps, stats, clock, ui, source_size, connection
         "sessions": stats.n, "average": stats.avg, "people": people,
         "tables": [{"name": table.name, "status": table_status(table),
                     "elapsed": table.elapsed(now), "people": table.last_count,
+                    "session_active": table.occupied,
                     "polygon": table.poly.tolist()} for table in tables],
     }
 

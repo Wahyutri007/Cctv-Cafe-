@@ -7,13 +7,17 @@
   <title>Cafe Monitor — Pantauan meja</title>
   <meta name="description" content="Pantau kamera dan status meja kafe dari satu ruang kerja.">
   <link rel="preload" href="/static/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/static/app.css">
-  <link rel="stylesheet" href="/static/analytics.css">
-  <script src="/static/app.js" defer></script>
-  <script src="/static/analytics.js" defer></script>
-  <script src="/static/camera-settings.js" defer></script>
+  <link rel="stylesheet" href="/static/app.css?v=unified-20261211">
+  <link rel="stylesheet" href="/static/analytics.css?v=unified-20261211">
+  <link rel="stylesheet" href="/static/pos.css?v=unified-20261211">
+  <link rel="stylesheet" href="/static/availability.css?v=unified-20261211">
+  <link rel="stylesheet" href="/static/shell.css?v=unified-20261211">
+  <script src="/static/app.js?v=unified-20261211" defer></script>
+  <script src="/static/analytics.js?v=unified-20261211" defer></script>
+  <script src="/static/camera-settings.js?v=unified-20261211" defer></script>
+  <script src="/static/shell.js?v=unified-20261211" defer></script>
 </head>
-<body>
+<body class="app-shell">
   <a class="skip-link" href="#main">Langsung ke isi</a>
   <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10 5-3v10l-5-3"/></symbol>
@@ -34,21 +38,42 @@
     <symbol id="i-record" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
     <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8 16v-4m5 4V7m5 9v-6"/></symbol>
+    <symbol id="i-pos" viewBox="0 0 24 24"><path d="M4 16h16v5H4zM7 16l1-5h8l1 5M5 3h14v8H5zM9 7h6"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.01M3 12h.01M3 19h.01"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM8 7h8M8 12h8M8 17h5"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-navigation" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
   </svg>
 
-  <aside class="sidebar" aria-label="Navigasi utama">
+  <aside class="sidebar shell-sidebar" aria-label="Navigasi utama">
     <a class="brand" href="#pantauan" aria-label="Cafe Monitor, pantauan"><span class="brand-mark"><svg class="icon"><use href="#i-tables"/></svg></span><span>Cafe<span class="brand-second">Monitor</span></span></a>
-    <nav class="nav-links">
-      <a href="#pantauan" class="nav-link active" aria-label="Pantauan" title="Pantauan" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Pantauan</span></a>
-      <a href="#riwayat" class="nav-link" aria-label="Riwayat sesi" title="Riwayat sesi"><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg><span>Riwayat sesi</span></a>
-      <a href="#analitik" class="nav-link" aria-label="Analitik" title="Analitik"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span>Analitik</span></a>
-      <a href="#pengaturan" class="nav-link" aria-label="Pengaturan" title="Pengaturan"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span>Pengaturan</span></a>
+    <button type="button" id="toggle-navigation" class="button sidebar-mobile-toggle" aria-expanded="false" aria-controls="workspace-navigation"><svg class="icon" aria-hidden="true"><use href="#i-navigation"/></svg>Menu</button>
+    <nav class="nav-links" id="workspace-navigation">
+      <div class="nav-group" data-nav-group="cctv">
+        <button type="button" class="nav-group-toggle" aria-expanded="true" aria-controls="nav-cctv"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>CCTV</span><svg class="icon nav-chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+        <div id="nav-cctv" class="nav-submenu">
+          <a href="#pantauan" class="nav-link active" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Pantauan</span></a>
+          <a href="#ketersediaan" class="nav-link"><svg class="icon" aria-hidden="true"><use href="#i-tables"/></svg><span>Cek meja kosong</span></a>
+          <a href="#riwayat" class="nav-link"><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg><span>Riwayat sesi</span></a>
+          <a href="#analitik" class="nav-link"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span>Analitik</span></a>
+          <a href="#pengaturan" class="nav-link"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span>Pengaturan</span></a>
+        </div>
+      </div>
+      <div class="nav-group" data-nav-group="pos">
+        <button type="button" class="nav-group-toggle" aria-expanded="false" aria-controls="nav-pos"><svg class="icon" aria-hidden="true"><use href="#i-pos"/></svg><span>POS</span><svg class="icon nav-chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+        <div id="nav-pos" class="nav-submenu" hidden>
+          <a href="#kasir" class="nav-link"><svg class="icon" aria-hidden="true"><use href="#i-pos"/></svg><span>Kasir</span></a>
+          <a href="#pesanan" class="nav-link"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span>Pesanan</span></a>
+          <a href="#menu" class="nav-link"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><span>Kelola menu</span></a>
+        </div>
+      </div>
     </nav>
     <div class="sidebar-bottom"><p>Ruang kerja kafe Anda.</p><button class="sidebar-stop" id="stop-all"><svg class="icon" aria-hidden="true"><use href="#i-stop"/></svg><span>Hentikan semua</span></button><span class="local-note">Berjalan di PC ini</span></div>
   </aside>
 
   <main id="main" tabindex="-1">
-    <header class="page-header">
+    <header class="page-header" id="monitor-header">
       <div><h1 id="page-title">Pantauan meja</h1><p id="page-subtitle">Lihat mejanya. Pastikan lewat kameranya.</p></div>
       <div class="header-actions"><div class="clock"><time id="clock-time">—</time><span id="clock-date">Waktu Jakarta</span></div><button class="button primary" id="all-primary"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Mulai semua</span></button></div>
     </header>
@@ -57,7 +82,7 @@
     <section id="pantauan" class="page-section">
       <div class="overview-strip" id="overview" aria-label="Ringkasan status meja" aria-busy="true">
         <span class="overview-total"><svg class="icon" aria-hidden="true"><use href="#i-tables"/></svg><strong id="total-tables">—</strong> meja</span>
-        <span><i class="status-dot free" aria-hidden="true"></i><strong id="total-free">—</strong> kosong</span>
+        <span><i class="status-dot free" aria-hidden="true"></i><strong id="total-free">—</strong> siap</span>
         <span><i class="status-dot occupied" aria-hidden="true"></i><strong id="total-occupied">—</strong> terisi</span>
         <span><i class="status-dot uncertain" aria-hidden="true"></i><strong id="total-uncertain">—</strong> perlu dilihat</span>
         <span class="overview-camera" id="camera-summary">Menghubungkan kamera…</span>
@@ -68,7 +93,7 @@
           <div class="section-heading"><div><h2 id="tables-heading">Meja saat ini</h2><p>Pilih meja untuk melihat zonanya.</p></div><span class="count-tag" id="table-count">—</span></div>
           <div class="table-filters" role="group" aria-label="Filter status meja"><button data-filter="all" class="filter active" aria-pressed="true">Semua</button><button data-filter="free" class="filter" aria-pressed="false">Siap</button><button data-filter="occupied" class="filter" aria-pressed="false">Terisi</button></div>
           <div id="tables-list" class="tables-list"><div class="empty-state"><svg class="icon" aria-hidden="true"><use href="#i-tables"/></svg><p>Menyiapkan daftar meja…</p></div></div>
-          <div class="table-legend"><span class="status-dot uncertain" aria-hidden="true"></span><p>“Belum yakin” berarti pose atau gambar belum cukup jelas.</p></div>
+          <div class="table-legend"><span class="status-dot uncertain" aria-hidden="true"></span><p>“Belum dapat dipastikan” berarti area meja, gambar, atau pemeriksaan belum cukup jelas untuk menawarkan meja.</p></div>
         </section>
 
         <div class="camera-workspace">
@@ -212,6 +237,8 @@
         <div class="mode-guide"><h3>Memilih mode yang sesuai</h3><dl><div><dt>Presence</dt><dd>Menghitung orang yang berada dalam zona. Sesuai untuk kamera dari atas.</dd></div><div><dt>Pose ketat</dt><dd>Hanya menghitung duduk yang terkonfirmasi. Sesuai ketika posisi tubuh terlihat jelas.</dd></div><div><dt>Hybrid</dt><dd>Memakai pose dengan toleransi singkat saat keypoint hilang, setelah duduk terkonfirmasi.</dd></div></dl><p>Mengganti mode menutup sesi yang sedang berjalan pada kamera tersebut dan memulai pemantauan kembali.</p></div>
       </div>
     </section>
+    <section id="pos-host" class="page-section" hidden aria-label="Kasir dan pesanan"><p class="subtle" role="status">Memuat kasir…</p></section>
+    <section id="availability-host" class="page-section" hidden aria-label="Ketersediaan meja dari CCTV"><p class="subtle" role="status">Memuat ketersediaan meja…</p></section>
   </main>
 
   <dialog id="zone-dialog" aria-labelledby="zone-title" class="zone-dialog">

@@ -21,7 +21,7 @@ Jam ramai dalam data berarti jam mulai sesi terbanyak, bukan okupansi atau jumla
 Durasi adalah durasi sesi yang terdeteksi; mode presence hanya mengukur kehadiran. Sesi terputus tetap dapat tercatat.
 Cakupan jam aktif kamera, penjualan, dan identitas pengunjung tidak diketahui. Jangan menebak penyebab atau menjamin hasil.
 Pisahkan fakta dari saran. Jika data hanya sedikit, sarankan mengumpulkan data tambahan sebelum mengubah jadwal.
-Gunakan jawaban praktis dan singkat. Tidak punya akses ke kamera, gambar, atau kontrol aplikasi.
+Gunakan jawaban praktis dan singkat. Tidak punya akses ke kamera, gambar, atau kontrol aplikasi.cari nama presiden indonesia
 """
 
 

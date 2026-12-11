@@ -1,5 +1,6 @@
 """Status kesiapan meja dari okupansi dan pemeriksaan permukaan yang berulang."""
 import queue
+import math
 import threading
 import time
 from dataclasses import dataclass, field
@@ -84,7 +85,8 @@ class TableReadiness:
         elif self.blocked:
             reason = "Area meja terhalang atau deteksi orang belum pasti."
         elif self.last_presence is not None and now - self.last_presence < self.away_seconds:
-            status, reason = "away", "Pelanggan baru meninggalkan kursi. Meja belum ditawarkan."
+            remaining = math.ceil(self.away_seconds - (now - self.last_presence))
+            status, reason = "away", f"Jeda pelanggan tersisa {remaining // 60:02d}:{remaining % 60:02d}. Meja belum ditawarkan."
         elif not configured:
             reason = "Area permukaan meja belum diatur."
         elif now - self.checked_at > 90:

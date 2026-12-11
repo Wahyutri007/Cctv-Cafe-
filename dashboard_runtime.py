@@ -330,7 +330,7 @@ class CameraRuntime:
 
     def _run(self):
         cfg = dict(self.cfg, SHOW_WINDOW=False, STOP_EVENT=self.stop_event, FRAME_CALLBACK=self.publish,
-                   KEY_CALLBACK=self.read_key, MODEL_LOAD_LOCK=self.model_lock)
+                   KEY_CALLBACK=self.read_key, MODEL_LOAD_LOCK=self.model_lock, SESSION_HOLD_SEC=180)
         try:
             monitor.prepare_dirs(cfg)
             if not self.zones_path.exists() or not self.zones().get("tables"):
@@ -649,7 +649,9 @@ class MonitorManager:
                 readiness = table.get("readiness") or TableReadiness().status(
                     time.monotonic(), online=False, configured=False)
                 public = dict(id=camera_id + "/" + table["name"], name=table["name"],
-                              floor=table.get("floor") or "Area " + status["name"], **readiness)
+                              floor=table.get("floor") or "Area " + status["name"],
+                              elapsed=table.get("elapsed", 0), session_active=table.get("session_active", False),
+                              **readiness)
                 tables.append(public)
                 points = table.get("polygon") or []
                 camera_tables.append(dict(public, polygon=[

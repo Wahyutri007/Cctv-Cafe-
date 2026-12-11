@@ -33,3 +33,4 @@ main{margin-left:188px;padding:32px 32px 20px;max-width:1800px;min-width:0}.page
 
 .camera-group-label,.filter{font-size:.875rem}.tables-pane .section-heading p{font-size:.875rem}
 @media(max-width:650px){.header-actions .button{font-size:.875rem}}
+@media(max-width:650px){.sidebar{gap:12px}.nav-links{flex-wrap:wrap;justify-content:flex-end}}

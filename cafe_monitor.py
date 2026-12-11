@@ -40,6 +40,7 @@ os.environ.setdefault("OPENCV_FFMPEG_CAPTURE_OPTIONS", "rtsp_transport;tcp")
 import argparse
 import csv
 import json
+import math
 import shutil
 import sys
 import time
@@ -236,11 +237,16 @@ class Clock:
 # Meja, sesi duduk, statistik
 # =============================================================================
 class Table:
-    def __init__(self, name, poly, enter_sec, leave_sec):
+    def __init__(self, name, poly, enter_sec, leave_sec, hold_sec=None):
+        if hold_sec is not None and (isinstance(hold_sec, bool) or
+                                    not isinstance(hold_sec, (int, float)) or
+                                    not math.isfinite(hold_sec) or hold_sec <= 0):
+            raise ValueError("Batas jeda sesi harus berupa angka positif.")
         self.name = name
         self.poly = poly  # np.int32 (N,2)
         self.enter_sec = enter_sec
-        self.leave_sec = leave_sec
+        self.leave_sec = leave_sec if hold_sec is None else hold_sec
+        self.pause_on_absence = hold_sec is not None
         self.reset()
 
     def reset(self):
@@ -250,6 +256,8 @@ class Table:
         self.max_people = 0
         self.last_count = 0
         self.uncertain = False
+        self.absent_since = None
+        self.paused_seconds = 0.0
 
     @property
     def occupied(self):
@@ -263,16 +271,30 @@ class Table:
         return cv2.pointPolygonTest(self.poly, (float(pt[0]), float(pt[1])), False) >= 0
 
     def elapsed(self, now):
-        return max(0.0, min(now, self.last_seen) - self.session_start) if self.occupied else 0.0
+        return max(0.0, min(now, self.last_seen) - self.session_start - self.paused_seconds) if self.occupied else 0.0
+
+    def _finish(self):
+        event = ("selesai", self.session_start, self.last_seen, self.max_people)
+        if self.pause_on_absence:
+            event += (self.elapsed(self.last_seen),)
+        self.reset()
+        return event
 
     def update(self, now, n_people):
-        """Return None | ("mulai", t_mulai) | ("selesai", t_mulai, t_selesai, max_orang)"""
+        """Kembalikan event sesi. Mode jeda menambahkan durasi aktif pada event selesai."""
+        completed = None
+        # Periksa tenggat sebelum menerima deteksi yang kembali setelah gambar lama hilang.
+        if self.pause_on_absence and self.occupied and now - self.last_seen >= self.leave_sec:
+            completed = self._finish()
         # Deteksi yang kembali setelah jeda panjang harus dikonfirmasi ulang.
         if (self.confirming and self.last_count == 0
                 and now - self.last_seen > GAP_TOLERANCE):
             self.reset()
         self.last_count = n_people
         if n_people > 0:
+            if self.pause_on_absence and self.occupied and self.absent_since is not None:
+                self.paused_seconds += max(0, now - self.absent_since)
+                self.absent_since = None
             self.last_seen = now
             if self.present_since is None:
                 self.present_since = now
@@ -280,16 +302,17 @@ class Table:
             if self.session_start is None:
                 if now - self.present_since >= self.enter_sec:  # terkonfirmasi duduk
                     self.session_start = self.present_since
-                    return ("mulai", self.session_start)
+                    return completed or ("mulai", self.session_start)
         else:
             if self.session_start is None:
                 if self.present_since is not None and now - self.last_seen > GAP_TOLERANCE:
                     self.reset()  # hanya lewat / deteksi sesaat
-            elif now - self.last_seen >= self.leave_sec:  # sudah pergi / berdiri cukup lama
-                ev = ("selesai", self.session_start, self.last_seen, self.max_people)
-                self.reset()
-                return ev
-        return None
+            else:
+                if self.pause_on_absence and self.absent_since is None:
+                    self.absent_since = self.last_seen
+                if now - self.last_seen >= self.leave_sec:
+                    return self._finish()
+        return completed
 
 
 class Stats:
@@ -323,8 +346,11 @@ def append_csv(path, header, row):
         w.writerow(row)
 
 
-def log_session(path, name, clock, t_start, t_end, max_people, note=""):
+def log_session(path, name, clock, t_start, t_end, max_people, note="", *, duration_seconds=None):
     dur = max(0.0, t_end - t_start)
+    if duration_seconds is not None:
+        dur = max(0.0, min(dur, duration_seconds))
+        note += " | waktu kosong tidak dihitung"
     append_csv(path, CSV_HEADER,
                [name, clock.stamp(t_start), clock.stamp(t_end), round(dur, 1), hms(dur), max_people, note])
     return dur
@@ -623,7 +649,7 @@ def run_setup(cfg):
     cv2.destroyAllWindows()
 
 
-def load_tables(path, w, h, enter_sec, leave_sec):
+def load_tables(path, w, h, enter_sec, leave_sec, hold_sec=None):
     if not Path(path).exists():
         sys.exit(f"{path} belum ada. Jalankan dulu:  python cafe_monitor.py --setup")
     with open(path, encoding="utf-8") as f:
@@ -631,7 +657,7 @@ def load_tables(path, w, h, enter_sec, leave_sec):
     tables = []
     for t in data["tables"]:
         pts = np.array([[px * w, py * h] for px, py in t["points"]], np.int32)
-        tables.append(Table(t["name"], pts, enter_sec, leave_sec))
+        tables.append(Table(t["name"], pts, enter_sec, leave_sec, hold_sec=t.get("away_seconds", hold_sec)))
     return tables
 
 
@@ -748,7 +774,7 @@ def run_monitor(cfg):
     tables_path = resolve_file(cfg["DATA_DIR"], cfg["TABLES_FILE"])
     sessions_csv = resolve_file(cfg["OUTPUT_DIR"], cfg["SESSIONS_CSV"])
     summary_csv = resolve_file(cfg["OUTPUT_DIR"], cfg["SUMMARY_CSV"])
-    tables = load_tables(tables_path, w, h, cfg["ENTER_SEC"], cfg["LEAVE_SEC"])
+    tables = load_tables(tables_path, w, h, cfg["ENTER_SEC"], cfg["LEAVE_SEC"], hold_sec=cfg.get("SESSION_HOLD_SEC"))
     stats = Stats([t.name for t in tables])
     src_fps = cap.get(cv2.CAP_PROP_FPS)
     clock = Clock(live, src_fps)
@@ -860,7 +886,8 @@ def run_monitor(cfg):
                     if ev and ev[0] == "mulai":
                         print(f"[{clock.stamp(ev[1])[11:]}] {t.name} TERISI")
                     elif ev and ev[0] == "selesai":
-                        dur = log_session(sessions_csv, t.name, clock, ev[1], ev[2], ev[3], f"mode={mode}")
+                        dur = log_session(sessions_csv, t.name, clock, ev[1], ev[2], ev[3], f"mode={mode}",
+                                          duration_seconds=ev[4] if len(ev) > 4 else None)
                         stats.add(t.name, dur)
                         print(f"[{clock.stamp(ev[2])[11:]}] {t.name} KOSONG - durasi duduk {hms(dur)}")
 
@@ -882,7 +909,8 @@ def run_monitor(cfg):
         for t in tables:
             if t.occupied:
                 dur = log_session(sessions_csv, t.name, clock, t.session_start, t.last_seen, t.max_people,
-                                  f"program ditutup saat sesi berjalan; mode={mode}")
+                                  f"program ditutup saat sesi berjalan; mode={mode}",
+                                  duration_seconds=t.elapsed(now) if t.pause_on_absence else None)
                 stats.add(t.name, dur)
                 print(f"{t.name}: sesi berjalan dicatat saat keluar (durasi {hms(dur)})")
         if writer is not None:

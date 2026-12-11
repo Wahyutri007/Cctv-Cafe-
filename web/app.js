@@ -408,11 +408,19 @@ function sectionFromHash() {
     riwayat: ['Riwayat sesi', 'Catatan pemantauan yang dapat ditelusuri.'],
     analitik: ['Analitik CCTV', 'Lihat pola penggunaan meja dari sesi yang tercatat.'],
     pengaturan: ['Pengaturan', 'Sesuaikan pemantauan dengan sudut kamera Anda.'],
+    ketersediaan: ['Ketersediaan meja', 'Lihat meja dan statusnya langsung dari CCTV.'],
+    kasir: ['Kasir', 'Pilih menu, lalu tempat duduknya.'],
+    pesanan: ['Pesanan', 'Catatan pesanan dan pembayaran kafe.'],
+    menu: ['Kelola menu', 'Menu dan harga sesuai kafe Anda.'],
   };
   const target = location.hash.slice(1);
   if (target === 'main') return;
-  const section = Object.hasOwn(titles, target) ? target : 'pantauan';
-  $$('.page-section').forEach(node => { node.hidden = node.id !== section; });
+  const section = target === 'keranjang' ? 'kasir' : Object.hasOwn(titles, target) ? target :
+    new URL(location.href).searchParams.get('view') === 'pos' ? 'kasir' : 'pantauan';
+  const posView = ['kasir', 'pesanan', 'menu'].includes(section);
+  const viewId = posView ? 'pos-host' : section === 'ketersediaan' ? 'availability-host' : section;
+  $$('.page-section').forEach(node => { node.hidden = node.id !== viewId; });
+  $('#monitor-header').hidden = posView || section === 'ketersediaan';
   $$('.nav-link').forEach(node => { const active = node.hash === `#${section}`; node.classList.toggle('active', active); if (active) node.setAttribute('aria-current', 'page'); else node.removeAttribute('aria-current'); });
   $('#page-title').textContent = titles[section][0];
   $('#page-subtitle').textContent = titles[section][1];
@@ -420,10 +428,15 @@ function sectionFromHash() {
   if (section === 'riwayat') loadHistory();
   $('#all-primary').hidden = section === 'analitik';
   render();
+  window.dispatchEvent(new CustomEvent('cafe:viewchange', {detail: {section}}));
   if (target === section) requestAnimationFrame(() => window.scrollTo(0, 0));
 }
 window.addEventListener('hashchange', sectionFromHash);
 sectionFromHash();
+window.addEventListener('cafe:edit-zones', event => {
+  const id = event.detail?.cameraId;
+  if (id && currentCamera(id)) openZones(id, event.detail);
+});
 
 function renderHistory(result) {
   const fragment = document.createDocumentFragment();
@@ -513,7 +526,7 @@ const dialog = $('#zone-dialog'), canvas = $('#zone-canvas'), context = canvas.g
 function zoneError(message = '') { $('#zone-error').textContent = message; $('#zone-error').hidden = !message; }
 function saveUndo() { if (editor) editor.undo.push({tables: structuredClone(editor.tables), selected: editor.selected, draft: editor.draft, area: editor.area}); }
 function dirty() { return editor && JSON.stringify(editor.tables) !== editor.original; }
-async function openZones(id) {
+async function openZones(id, options = {}) {
   try {
     const zones = await api(`/api/cameras/${id}/zones`);
     const response = await fetch(`/api/cameras/${id}/frame?t=${Date.now()}`, {cache: 'no-store'});
@@ -523,10 +536,12 @@ async function openZones(id) {
     await image.decode();
     editor = {id, tables: structuredClone(zones.tables), original: JSON.stringify(zones.tables), source_size: zones.source_size,
       image, imageUrl, selected: zones.tables.length ? 0 : -1, area: 'points', point: 0, draft: null, undo: [], dragging: false};
+    if (options.tableName) editor.selected = Math.max(0, editor.tables.findIndex(table => table.name === options.tableName));
+    if (options.area === 'surface') editor.area = 'surface';
     canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
     $('#zone-title').textContent = `Atur zona — ${currentCamera(id)?.name || id}`;
     zoneError(); renderZoneControls(); drawZones(); dialog.showModal();
-    $('#zone-add').focus();
+    $(options.area === 'surface' ? '#zone-draw' : '#zone-add').focus();
   } catch (error) { notify(error.message, true); }
 }
 function closeZones() {

@@ -13,7 +13,7 @@ from typing import Literal
 from urllib.parse import urlsplit
 
 from fastapi import FastAPI, HTTPException, Query, Request
-from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -22,6 +22,7 @@ import multi_camera
 from bluetooth_cameras import BluetoothCameras, BluetoothError
 from cafe_ai import AIUnavailable, CafeAssistant
 from cafe_analytics import build_report
+from cafe_pos import register_pos
 from dashboard_runtime import MonitorManager, discover_webcams
 from network_cameras import NetworkCameraError, NetworkCameras
 
@@ -113,6 +114,7 @@ def create_app(manager, settings=None, assistants=None):
 
     app = FastAPI(title="Cafe Monitor", docs_url=None, redoc_url=None, lifespan=lifespan)
     app.state.manager = manager
+    pos = register_pos(app, manager, settings)
 
     @app.middleware("http")
     async def local_origin(request: Request, call_next):
@@ -124,6 +126,10 @@ def create_app(manager, settings=None, assistants=None):
         response.headers["X-Content-Type-Options"] = "nosniff"
         if request.url.path.startswith("/api/"):
             response.headers["Cache-Control"] = "no-store"
+        elif request.url.path in ("/", "/pos", "/display"):
+            response.headers["Cache-Control"] = "no-store"
+        elif request.url.path.startswith("/static/") and request.url.path.endswith((".js", ".css", ".html")):
+            response.headers["Cache-Control"] = "no-cache"
         return response
 
     def camera(camera_id):
@@ -147,15 +153,19 @@ def create_app(manager, settings=None, assistants=None):
 
     @app.get("/display")
     def visitor_display():
-        return FileResponse(Path(settings["WEB_DIR"]) / "display.html")
+        return RedirectResponse("/#ketersediaan")
+
+    @app.get("/pos")
+    def cashier():
+        return RedirectResponse("/#kasir")
 
     @app.get("/api/display")
     def display_status():
-        return manager.display_status()
+        return pos.display(manager.display_status())
 
     @app.get("/api/status")
     def status():
-        return manager.status()
+        return pos.monitor_status(manager.status())
 
     def resolved_source(choice):
         if choice.onvif and choice.source is not None:
@@ -266,7 +276,7 @@ def create_app(manager, settings=None, assistants=None):
     async def events(request: Request):
         async def updates():
             while not await request.is_disconnected():
-                yield "data: " + json.dumps(manager.status(), ensure_ascii=False, allow_nan=False) + "\n\n"
+                yield "data: " + json.dumps(pos.monitor_status(manager.status()), ensure_ascii=False, allow_nan=False) + "\n\n"
                 await asyncio.sleep(0.4)
         return StreamingResponse(updates(), media_type="text/event-stream",
                                  headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"})

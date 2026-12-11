@@ -233,6 +233,10 @@ Status berjalan otomatis
 - Terisi jika pemakaian area kursi terkonfirmasi.
 - Ditinggal sebentar selama jeda setelah kursi kosong, bawaan 180 detik.
   Durasi jeda per meja dapat diatur 15 sampai 900 detik.
+  Sesi dashboard tetap terbuka selama jeda. Timer berhenti pada durasi terakhir
+  dan dilanjutkan saat meja terisi kembali sebelum jeda berakhir. Waktu kosong
+  tidak ditambahkan ke durasi CSV. Setelah jeda berakhir, sesi ditutup dan
+  pemakaian berikutnya memulai sesi baru.
 - Kosong perlu dibersihkan setelah dua pemeriksaan permukaan melihat sisa.
 - Siap digunakan setelah kursi kosong melewati jeda dan dua pemeriksaan
   konsisten melihat permukaan jelas serta bebas sisa dan barang pribadi.
@@ -250,4 +254,61 @@ Saat meja yang sebelumnya dipakai atau kotor berubah menjadi siap,
 lokasinya disorot selama 20 detik. Membuka ulang layar tidak mengulangi
 sorotan dari kejadian lama. Saat data terhenti, meja menjadi belum pasti.
 Jeda adalah perkiraan berdasarkan keberadaan orang, bukan bukti identitas
-pelanggan kembali. Catatan sesi CSV tetap mengikuti mesin sesi yang ada.
+pelanggan kembali. Penggabungan dalam jeda belum memakai pencocokan identitas,
+sehingga pergantian pelanggan pada meja yang sama masih perlu diuji.
+
+POS / KASIR YANG TERHUBUNG CCTV
+------------------------------
+Buka http://127.0.0.1:8765/ dan gunakan kelompok CCTV atau POS pada sidebar.
+CCTV berisi Pantauan, Cek meja kosong, Riwayat, Analitik, dan Pengaturan.
+POS berisi Kasir, Pesanan, serta Kelola menu. Semua tampil dalam aplikasi
+yang sama. Pada ponsel, buka tombol Menu untuk melihat submenu tersebut.
+Alamat lama /pos dan /display diarahkan kembali ke aplikasi yang sama.
+Cukup jalankan dashboard_server.py. Tidak perlu menjalankan setiap file.
+
+1. Buka Kelola menu. Isi nama, kategori opsional, dan harga rupiah, lalu
+   Simpan menu. Edit untuk mengganti harga atau menonaktifkan ketersediaan.
+   Hapus menghilangkan menu dari katalog, bukan dari struk pesanan lama.
+2. Di Kasir, cari dan pilih menu. Atur jumlah di keranjang.
+3. Pilih Makan di tempat atau Bungkus. Untuk makan di tempat, dropdown
+   memuat semua meja yang terbaca berikut statusnya. Hanya meja Siap
+   digunakan yang belum dipilih pesanan lain dapat dipilih. Meja lain
+   berwarna nonaktif; buka Status dan alasan setiap meja untuk penjelasan.
+   Pilihan diperbarui setiap 3 detik dan diperiksa lagi
+   saat menyimpan. Tidak ada pilihan meja manual yang mengabaikan CCTV.
+4. Simpan pesanan. Meja ditahan oleh POS sampai pelanggan terdeteksi duduk,
+   pesanan dibatalkan, atau pesanan diselesaikan. Setelah terdeteksi duduk,
+   status CCTV kembali menentukan kapan meja siap. Layar pintu masuk
+   tidak menawarkan meja yang masih ditahan pesanan POS.
+5. Di rincian pesanan, catat pembayaran tunai atau non tunai. Tunai
+   menghitung kembalian. Non tunai hanya pencatatan: periksa dulu aplikasi
+   bank/QRIS Anda. Sistem belum membuat QRIS atau memproses pembayaran bank.
+6. Cetak struk memakai dialog cetak browser. Pilih printer yang terpasang
+   atau simpan PDF. Selesaikan pesanan yang sudah dibayar. Pembatalan
+   hanya untuk pesanan belum dibayar dan memerlukan alasan. Refund
+   transaksi berbayar belum tersedia.
+7. Halaman Pesanan memuat status, total penjualan hari ini, dan pagination.
+
+Menu dan pesanan disimpan di data/pos.sqlite3. Jangan menghapus file ini.
+Harga pada pesanan yang sudah tersimpan tidak berubah ketika menu diedit.
+Draft keranjang disimpan pada browser yang sama; transaksi final di server.
+Jika balasan simpan terputus, gunakan Coba simpan kembali. ID permintaan
+yang sama mencegah pesanan ganda. Server memeriksa harga dan ketersediaan.
+
+Jika dropdown meja kosong, periksa Pantauan CCTV. Kursi kosong saja belum
+cukup: zona permukaan meja harus disetel dan Bionic harus mengonfirmasi
+kebersihan sesuai aturan status Siap digunakan di atas. Meja ditinggal,
+kotor, kamera terputus, atau belum dapat dipastikan tidak ditawarkan.
+Uji keandalan zona dan pemeriksaan kebersihan pada lokasi kafe sebenarnya.
+
+TENTANG JEDA DAN STATUS BELUM DAPAT DIPASTIKAN
+--------------------------------------------
+Jeda setelah orang meninggalkan kursi bawaan 180 detik (3 menit), dapat
+diatur 15-900 detik per meja. Selama jeda, status Ditinggal sebentar dan
+alasannya menampilkan sisa waktu. Meja siap setelah jeda berakhir dan
+ada dua hasil pemeriksaan AI yang bersih serta konsisten. Pemeriksaan berjarak minimal
+15 detik dan berbagi antrean. Lama pemeriksaan bukan hitungan pasti.
+Belum dapat dipastikan tidak berubah menjadi siap hanya karena waktu
+berlalu. Jika zona permukaan belum digambar, Bionic tidak aktif, atau
+kamera tidak mengarah ke meja, perbaiki penyebab tersebut terlebih dahulu.
+Tidak terdeteksinya orang pada gambar terhalang tidak membuktikan meja kosong.

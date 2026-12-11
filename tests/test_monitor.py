@@ -71,6 +71,46 @@ class TableTests(unittest.TestCase):
         self.assertTrue(self.table.contains((20, 20)))
         self.assertFalse(self.table.contains((90, 90)))
 
+    def test_return_within_hold_resumes_same_timer_excluding_empty_intervals(self):
+        t = monitor.Table("Teras", self.table.poly, 3, 5, hold_sec=180)
+        t.update(0, 1)
+        t.update(3, 1)
+        t.update(10, 1)
+        t.update(11, 0)
+        self.assertIsNone(t.update(80, 0))
+        self.assertEqual(t.elapsed(80), 10)
+        self.assertIsNone(t.update(90, 1))
+        self.assertEqual(t.session_start, 0)
+        self.assertEqual(t.elapsed(90), 10)
+        t.update(100, 1)
+        t.update(101, 0)
+        t.update(130, 1)
+        t.update(140, 1)
+        self.assertEqual(t.elapsed(140), 30)
+        self.assertEqual(t.update(320, 0), ("selesai", 0, 140, 1, 30))
+
+    def test_first_frame_after_hold_expires_starts_a_new_session(self):
+        t = monitor.Table("Teras", self.table.poly, 3, 5, hold_sec=15)
+        t.update(0, 1)
+        t.update(3, 1)
+        t.update(10, 1)
+        self.assertEqual(t.update(25, 1), ("selesai", 0, 10, 1, 10))
+        self.assertEqual(t.present_since, 25)
+        self.assertFalse(t.occupied)
+        self.assertEqual(t.update(28, 1), ("mulai", 25))
+        self.assertEqual(t.elapsed(28), 3)
+
+    def test_hold_duration_is_loaded_per_table(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "tables.json"
+            path.write_text(json.dumps({"tables": [
+                {"name": "A", "points": [[0, 0], [1, 0], [0, 1]], "away_seconds": 30},
+                {"name": "B", "points": [[0, 0], [1, 0], [0, 1]]},
+            ]}))
+            tables = monitor.load_tables(path, 100, 100, 3, 5, hold_sec=180)
+            self.assertEqual([table.leave_sec for table in tables], [30, 180])
+            self.assertTrue(all(table.pause_on_absence for table in tables))
+
 
 class ClockTests(unittest.TestCase):
     @patch("cafe_monitor.time.monotonic")
@@ -174,6 +214,40 @@ class WorkflowTests(unittest.TestCase):
             self.assertEqual(len(rows), 2)
             self.assertEqual(rows[0]["meja"], "Teras A")
             self.assertEqual(rows[0]["durasi_detik"], "10.5")
+
+    def test_runtime_hold_keeps_one_session_and_writes_active_duration_on_exit(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            cfg = dict(monitor.CONFIG, DATA_DIR=folder, OUTPUT_DIR=folder, MODE="presence",
+                       ENTER_SEC=0, SESSION_HOLD_SEC=180, HALF=False, SHOW_WINDOW=False)
+            (folder / "tables.json").write_text(json.dumps({"tables": [
+                {"name": "Teras", "points": [[0, 0], [1, 0], [1, 1], [0, 1]]}]}))
+            frame = np.zeros((100, 100, 3), np.uint8)
+            cap, model = Mock(), Mock()
+            cap.isOpened.return_value = True
+            cap.get.return_value = 2
+            cap.read.side_effect = [(True, frame) for _ in range(61)] + [(False, None)]
+            model.track.return_value = [Mock()]
+            person = {"id": 1, "anchor": (50, 50), "box": (20, 20, 70, 70), "posture": None}
+            observations = [[person] if index <= 10 or 41 <= index <= 50 else [] for index in range(61)]
+            frames = []
+            cfg["FRAME_CALLBACK"] = lambda frame, data: frames.append(data)
+            cfg["KEY_CALLBACK"] = lambda delay: -1
+            with patch.object(monitor, "open_source", return_value=(cap, False)), patch.object(
+                    monitor, "load_model", return_value=(model, "model_uji")), patch.object(
+                    monitor, "cuda_info", return_value=(False, "CPU")), patch.object(
+                    monitor, "parse_people", side_effect=observations), patch.object(
+                    monitor, "draw", return_value=frame):
+                monitor.run_monitor(cfg)
+            self.assertEqual(frames[40]["tables"][0]["elapsed"], 5)
+            self.assertEqual(frames[41]["tables"][0]["elapsed"], 5)
+            self.assertEqual(frames[50]["tables"][0]["elapsed"], 9.5)
+            self.assertTrue(frames[60]["tables"][0]["session_active"])
+            with (folder / "sessions.csv").open(encoding="utf-8-sig", newline="") as stream:
+                rows = list(csv.DictReader(stream))
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(float(rows[0]["durasi_detik"]), 9.5)
+            self.assertIn("waktu kosong tidak dihitung", rows[0]["catatan"])
 
     def test_setup_saves_custom_name_and_normalized_zone(self):
         with tempfile.TemporaryDirectory() as directory:

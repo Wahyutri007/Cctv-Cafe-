@@ -32,6 +32,8 @@ Zona tersimpan terpisah di data/cam0 dan data/cam1. CSV sesi berada di output ma
 - Orang meninggalkan meja sementara belum dibedakan otomatis dari mengakhiri penggunaan meja.
 - Integrasi ke web yang sudah ada dan database belum diputuskan; dashboard lokal tidak mengasumsikan stack web tersebut.
 - Alert pelayan dan integrasi pesan di luar cakupan perubahan antarmuka ini.
+- POS lokal pada /pos memiliki menu yang diisi pengguna, keranjang, pesanan dan pembayaran rupiah, struk, serta riwayat tersimpan di SQLite. Dropdown makan di tempat hanya menawarkan meja siap dari CCTV dan belum ditahan pesanan lain.
+- Pembayaran non tunai dicatat setelah diperiksa kasir; belum ada payment gateway. POS tidak membuat menu atau transaksi contoh pada produksi.
 
 ## Stack
 

@@ -6,6 +6,8 @@ const phases = {online: 'Langsung', paused: 'Pemantauan dijeda', stopped: 'Kamer
   starting: 'Memuat kamera…', error: 'Kamera tidak tersedia', reconnecting: 'Menyambungkan ulang…',
   setup_needed: 'Zona meja belum diatur'};
 const $ = selector => document.querySelector(selector);
+const shellHost = document.querySelector('#availability-host');
+const visible = () => !document.hidden && (!shellHost || !shellHost.hidden);
 const views = new Map();
 const seen = new Set();
 let cameras = [], lastSuccess = 0, initialized = false, pending = false;
@@ -21,6 +23,12 @@ function svgNode(tag, attributes) {
   const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
   for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
   return element;
+}
+
+function duration(seconds) {
+  const value = Math.max(0, Math.floor(Number(seconds) || 0));
+  return [Math.floor(value / 3600), Math.floor(value / 60) % 60, value % 60]
+    .map(part => String(part).padStart(2, '0')).join(':');
 }
 
 function makeCamera(camera) {
@@ -67,7 +75,7 @@ function makeCamera(camera) {
 }
 
 function updateStream(camera, view, stale) {
-  const streaming = !stale && !document.hidden && camera.frame_seq > 0 &&
+  const streaming = !stale && visible() && camera.frame_seq > 0 &&
     ['online', 'setup_needed'].includes(camera.phase);
   if (!streaming) {
     view.generation = null;
@@ -94,15 +102,18 @@ function updateStream(camera, view, stale) {
 
 function renderTables(view, tables, highlighted) {
   const signature = JSON.stringify([tables.map(table =>
-    [table.id, table.name, table.floor, table.status, table.polygon]), [...highlighted], view.selected]);
+    [table.id, table.name, table.floor, table.status, table.polygon, table.session_active,
+      Math.floor(table.elapsed)]), [...highlighted], view.selected]);
   view.card.classList.toggle('new-ready', tables.some(table => highlighted.has(table.id)));
   view.summary.textContent = `${tables.filter(table => table.status === 'ready').length} dari ${tables.length} meja siap`;
   if (view.signature === signature) return;
   view.signature = signature;
+  const focused = view.tableList.contains(document.activeElement) ? document.activeElement.dataset.tableId : null;
   const polygons = [], captions = [], rows = [];
   for (const table of tables) {
     const selected = view.selected === table.id;
     const fresh = highlighted.has(table.id);
+    const showDuration = table.session_active && ['occupied', 'away'].includes(table.status);
     if (table.polygon?.length >= 3) {
       const polygon = svgNode('polygon', {
         points: table.polygon.map(([x, y]) => `${x * 1000},${y * 1000}`).join(' '),
@@ -114,19 +125,26 @@ function renderTables(view, tables, highlighted) {
       const left = Math.min(...table.polygon.map(([x]) => x)) * 100;
       const top = Math.min(...table.polygon.map(([, y]) => y)) * 100;
       caption.style.left = `${Math.max(2, Math.min(64, left))}%`;
-      caption.style.top = `${Math.max(2, Math.min(78, top))}%`;
+      caption.style.top = `${Math.max(2, Math.min(showDuration ? 64 : 78, top))}%`;
       caption.append(node('strong', '', table.name), node('span', '', labels[table.status]));
+      if (showDuration) caption.append(node('span', 'zone-duration', duration(table.elapsed)));
       captions.push(caption);
     }
     const row = node('button', `display-table ${table.status}${fresh ? ' new-ready' : ''}`);
     row.type = 'button';
+    row.dataset.tableId = table.id;
+    row.title = table.reason || labels[table.status];
     row.setAttribute('aria-pressed', String(selected));
-    row.setAttribute('aria-label', `${table.name}, ${table.floor}, ${labels[table.status]}. Sorot zona di kamera.`);
+    const sessionLabel = showDuration ? ` Durasi sesi ${duration(table.elapsed)}${table.status === 'away' ? ', berhenti sementara' : ''}.` : '';
+    row.setAttribute('aria-label', `${table.name}, ${table.floor}, ${labels[table.status]}.${sessionLabel} Sorot zona di kamera.`);
     const status = node('span', `table-status ${table.status}`);
     const dot = node('i', `dot ${table.status}`);
     dot.setAttribute('aria-hidden', 'true');
     status.append(dot, node('span', '', labels[table.status]));
-    row.append(node('span', 'table-name', table.name), status);
+    const details = node('span', 'table-status-details');
+    details.append(status);
+    if (showDuration) details.append(node('span', 'table-duration', duration(table.elapsed)));
+    row.append(node('span', 'table-name', table.name), details);
     row.addEventListener('click', () => {
       view.selected = selected ? null : table.id;
       draw();
@@ -137,6 +155,7 @@ function renderTables(view, tables, highlighted) {
   view.overlay.replaceChildren(...polygons);
   view.zoneLabels.replaceChildren(...captions);
   view.tableList.replaceChildren(...rows);
+  if (focused) rows.find(row => row.dataset.tableId === focused)?.focus({preventScroll: true});
 }
 
 function draw() {
@@ -173,7 +192,7 @@ function draw() {
 }
 
 async function refresh() {
-  if (pending) return;
+  if (pending || !visible()) return;
   pending = true;
   try {
     const response = await fetch('/api/display', {cache: 'no-store', signal: AbortSignal.timeout(5000)});
@@ -200,7 +219,7 @@ async function refresh() {
 $('#fullscreen').addEventListener('click', async () => {
   try {
     if (document.fullscreenElement) await document.exitFullscreen();
-    else await document.documentElement.requestFullscreen();
+    else await (shellHost || document.documentElement).requestFullscreen();
   } catch {
     $('#display-updated').textContent = 'Gunakan F11 untuk layar penuh pada browser ini.';
   }
@@ -220,6 +239,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) draw();
   else refresh();
 });
+if (shellHost) window.addEventListener('cafe:viewchange', () => { if (visible()) refresh(); else draw(); });
 tick();
 refresh();
 setInterval(tick, 1000);

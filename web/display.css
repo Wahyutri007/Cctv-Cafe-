@@ -58,7 +58,10 @@ h2 { font-size: clamp(20px, 1.6vw, 28px); letter-spacing: -.02em; overflow-wrap:
 .display-table:hover { background: #f4f6f4; }
 .display-table[aria-pressed="true"] { background: #e9f1ec; }
 .table-name { font-size: 18px; font-weight: 750; overflow-wrap: anywhere; }
-.table-status { display: flex; gap: 8px; align-items: center; font-size: 15px; max-width: 75%; }
+.table-status-details { display: grid; justify-items: end; gap: 3px; max-width: 75%; }
+.table-status { display: flex; gap: 8px; align-items: center; font-size: 15px; }
+.table-duration { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.zone-duration { font-variant-numeric: tabular-nums; }
 .display-camera.new-ready { outline: 3px solid #356f60; outline-offset: 2px; }
 .display-table.new-ready { background: #eff5e7; }
 .dot { display: inline-block; flex: 0 0 10px; width: 10px; height: 10px; border-radius: 50%; background: #59685e; }

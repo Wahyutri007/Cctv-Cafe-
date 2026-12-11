@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24483d">
+  <title>Kasir — Cafe Monitor</title>
+  <link rel="preload" href="/static/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="stylesheet" href="/static/pos.css">
+  <script src="/static/pos.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Langsung ke isi</a>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-tables" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+    <symbol id="i-pos" viewBox="0 0 24 24"><path d="M4 16h16v5H4zM7 16l1-5h8l1 5M5 3h14v8H5zM9 7h6"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.01M3 12h.01M3 19h.01"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM8 7h8M8 12h8M8 17h5"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10 5-3v10l-5-3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  </svg>
+  <aside class="sidebar" aria-label="Navigasi utama">
+    <a class="brand" href="/"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-tables"/></svg></span><span>Cafe<span class="brand-second">Monitor</span></span></a>
+    <nav class="nav-links">
+      <a class="nav-link active" href="#kasir" aria-label="Kasir" title="Kasir" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-pos"/></svg><span>Kasir</span></a>
+      <a class="nav-link" href="#pesanan" aria-label="Pesanan" title="Pesanan"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span>Pesanan</span></a>
+      <a class="nav-link" href="#menu" aria-label="Kelola menu" title="Kelola menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><span>Kelola menu</span></a>
+      <a class="nav-link" href="/" aria-label="Pantauan CCTV" title="Pantauan CCTV"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg><span>Pantauan CCTV</span></a>
+    </nav>
+    <div class="sidebar-bottom"><p>Pesanan dan meja, saling terhubung.</p><span class="local-note">Berjalan di PC ini</span></div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <header class="page-header"><div><h1 id="pos-title">Kasir</h1><p id="pos-subtitle">Pilih menu, lalu tempat duduknya.</p></div><div class="pos-header-actions"><a class="text-link" href="/display" target="_blank" rel="noopener">Lihat CCTV</a><a class="button secondary mobile-cart" href="#keranjang" id="cart-jump">Keranjang (0)</a><time id="pos-clock" class="subtle numeric"></time></div></header>
+    <p class="connection-banner" id="pos-connection" role="status" hidden>Koneksi terputus. Sambungkan kembali sebelum menyimpan pesanan.</p>
+    <p class="inline-error" id="pos-error" role="alert" hidden></p>
+
+    <section id="kasir" class="pos-page">
+      <div class="pos-layout">
+        <section class="catalog" aria-labelledby="catalog-title">
+          <div class="section-heading"><h2 id="catalog-title">Menu kafe</h2><a href="#menu" class="text-link">Kelola menu</a></div>
+          <div class="pos-search field"><label for="menu-search">Cari menu</label><input id="menu-search" type="search" placeholder="Nama menu atau kategori" autocomplete="off"></div>
+          <div class="category-filters" id="category-filters" role="group" aria-label="Kategori menu"></div>
+          <div id="catalog-items" class="catalog-items" aria-busy="true"><p class="subtle">Memuat menu…</p></div>
+          <div id="catalog-empty" class="pos-empty" hidden><h3>Mulai dari menu kafe Anda</h3><p>Tambahkan nama menu dan harga. Setelah itu, pesanan bisa dibuat di sini.</p><a href="#menu" class="button primary">Tambah menu pertama</a></div>
+        </section>
+        <section id="keranjang" class="cart-panel" aria-labelledby="cart-title" tabindex="-1">
+          <div class="section-heading"><h2 id="cart-title">Pesanan baru</h2><button class="button quiet" id="clear-cart" type="button" disabled>Kosongkan</button></div>
+          <div id="cart-items" class="cart-items"><p class="subtle cart-empty">Pilih menu untuk mulai membuat pesanan.</p></div>
+          <form id="checkout-form">
+            <div class="cart-total"><span>Total</span><strong id="cart-total" class="numeric">Rp0</strong></div>
+            <fieldset class="service-choice"><legend>Jenis pesanan</legend><label><input type="radio" name="service" value="dine_in" checked> Makan di tempat</label><label><input type="radio" name="service" value="takeaway"> Bungkus</label></fieldset>
+            <div id="table-field" class="field"><label for="table-select">Meja dari CCTV</label><select id="table-select" required disabled><option value="">Memeriksa ketersediaan…</option></select><p class="field-hint" id="table-hint" role="status">Menghubungkan pemantauan meja.</p><details id="table-diagnostics" class="table-diagnostics" hidden><summary>Status dan alasan setiap meja</summary><div id="table-diagnostic-list"></div></details><details id="table-preview" hidden><summary>Lihat kamera meja</summary><img id="table-camera" alt="Gambar kamera untuk meja yang dipilih" hidden><p class="field-hint" id="preview-error" hidden>Gambar belum tersedia. Periksa di pantauan CCTV.</p></details></div>
+            <div class="field"><label for="customer-name">Nama pelanggan <span class="optional">(opsional)</span></label><input id="customer-name" maxlength="100" autocomplete="off"></div>
+            <div class="field"><label for="order-note">Catatan pesanan <span class="optional">(opsional)</span></label><textarea id="order-note" rows="2" maxlength="500" placeholder="Misalnya, kurangi gula"></textarea></div>
+            <p id="checkout-error" class="inline-error" role="alert" hidden></p>
+            <button class="button primary checkout-button" id="save-order" type="submit" disabled>Simpan pesanan</button>
+            <p class="field-hint">Pembayaran dicatat setelah pesanan tersimpan.</p>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <section id="pesanan" class="pos-page" hidden aria-labelledby="orders-heading">
+      <div class="sales-strip" aria-label="Ringkasan transaksi hari ini"><span><strong id="today-sales" class="numeric">—</strong> penjualan hari ini</span><span><strong id="today-paid">—</strong> pesanan dibayar</span><span><strong id="unpaid-count">—</strong> belum dibayar</span></div>
+      <section class="content-panel"><div class="section-heading"><div><h2 id="orders-heading">Daftar pesanan</h2><p>Pembayaran dan struk untuk setiap pesanan.</p></div><button id="refresh-orders" class="button secondary" type="button">Perbarui</button></div>
+        <div class="orders-toolbar field"><label for="order-filter">Status pesanan</label><select id="order-filter"><option value="all">Semua pesanan</option><option value="open">Aktif</option><option value="completed">Selesai</option><option value="cancelled">Dibatalkan</option></select></div>
+        <div id="orders-list" class="orders-list"><p class="subtle">Memuat pesanan…</p></div>
+        <div class="pos-pagination"><button id="orders-prev" class="button secondary" type="button" disabled>Sebelumnya</button><span id="orders-page" class="subtle">Halaman 1</span><button id="orders-next" class="button secondary" type="button" disabled>Berikutnya</button></div>
+      </section>
+    </section>
+
+    <section id="menu" class="pos-page" hidden aria-labelledby="manage-heading">
+      <div class="manage-layout">
+        <section class="content-panel"><div class="section-heading"><div><h2 id="manage-heading">Menu kafe Anda</h2><p>Harga dan ketersediaan bisa diubah kapan saja.</p></div><button id="new-product" type="button" class="button secondary">Menu baru</button></div><div class="field pos-search"><label for="manage-search">Cari menu tersimpan</label><input id="manage-search" type="search" placeholder="Cari nama menu"></div><div id="manage-list"></div></section>
+        <section class="content-panel product-editor" aria-labelledby="product-heading"><h2 id="product-heading">Tambah menu</h2><form id="product-form"><input id="product-id" type="hidden"><div class="field"><label for="product-name">Nama menu</label><input id="product-name" maxlength="100" required></div><div class="field"><label for="product-category">Kategori <span class="optional">(opsional)</span></label><input id="product-category" maxlength="60" list="category-options"><datalist id="category-options"></datalist></div><div class="field"><label for="product-price">Harga (Rp)</label><input id="product-price" type="number" inputmode="numeric" min="0" max="100000000" step="1" required></div><label class="available-choice"><input id="product-available" type="checkbox" checked> Tersedia untuk dipesan</label><p id="product-error" class="inline-error" role="alert" hidden></p><div class="product-actions"><button id="save-product" type="submit" class="button primary">Simpan menu</button><button id="cancel-product" type="button" class="button quiet">Batal edit</button></div></form></section>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="order-dialog" class="order-dialog" aria-labelledby="receipt-number">
+    <div class="receipt-heading"><div><h2 id="receipt-number">Pesanan</h2><p id="receipt-date" class="subtle"></p></div><button type="button" class="button secondary no-print" id="close-order">Tutup</button></div>
+    <div class="receipt-meta"><strong>Cafe Monitor</strong><p id="receipt-location"></p><p id="receipt-customer"></p><p id="receipt-note"></p></div>
+    <div id="receipt-items"></div><div class="receipt-total"><span>Total</span><strong class="numeric" id="receipt-total"></strong></div><div id="receipt-payment"></div>
+    <p id="payment-error" class="inline-error no-print" role="alert" hidden></p>
+    <form id="payment-form" class="payment-form no-print"><h3>Catat pembayaran</h3><div class="payment-fields"><div class="field"><label for="payment-method">Metode pembayaran</label><select id="payment-method"><option value="cash">Tunai</option><option value="noncash">Non tunai</option></select></div><div class="field"><label for="payment-received">Uang diterima (Rp)</label><input id="payment-received" type="number" inputmode="numeric" min="0" max="100000000000" step="1" required></div></div><p id="payment-help" class="field-hint">Masukkan uang yang diterima dari pelanggan.</p><p id="payment-change" class="subtle numeric"></p><button id="pay-order" class="button primary" type="submit">Catat pembayaran</button></form>
+    <div class="receipt-actions no-print"><button type="button" id="print-order" class="button secondary">Cetak struk</button><button type="button" id="complete-order" class="button primary" hidden>Selesaikan pesanan</button><button type="button" id="cancel-order" class="button danger-quiet" hidden>Batalkan pesanan</button></div>
+    <form id="cancel-form" class="cancel-form no-print" hidden><div class="field"><label for="cancel-reason">Alasan pembatalan</label><input id="cancel-reason" maxlength="200" required></div><p class="field-hint">Pesanan dibatalkan dan penahanan meja dilepas.</p><button class="button danger-quiet" id="confirm-cancel" type="submit">Konfirmasi pembatalan</button></form>
+  </dialog>
+  <div id="pos-toast" class="toast" role="status" hidden></div>
+</body>
+</html>

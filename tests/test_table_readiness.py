@@ -28,6 +28,17 @@ class ReadinessTests(unittest.TestCase):
         self.reading(state, "clean", 110)
         self.assertEqual(self.status(state, 110)["status"], "unknown")
 
+    def test_hold_countdown_does_not_clear_unknown_by_time_alone(self):
+        state = TableReadiness()
+        state.observe(True, False, 0)
+        state.observe(False, False, 1)
+        held = self.status(state, 30, configured=False)
+        self.assertEqual(held['status'], 'away')
+        self.assertIn('02:30', held['reason'])
+        self.assertEqual(self.status(state, 180, configured=False)['status'], 'unknown')
+        self.assertEqual(self.status(state, 3600, configured=False)['status'], 'unknown')
+        self.assertEqual(self.status(state, 3600, configured=True)['status'], 'unknown')
+
     def test_absence_holds_table_and_arrival_prevents_old_results(self):
         state = TableReadiness(away_seconds=30)
         state.observe(True, False, 1)

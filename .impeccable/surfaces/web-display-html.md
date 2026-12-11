@@ -13,7 +13,7 @@ THESIS: Pengunjung langsung menemukan meja yang telah terkonfirmasi siap, dengan
 
 OWN-WORLD: Mewarisi Manrope, bidang putih dan abu hijau, aksen hijau #356f60, serta warna status dan label teks Cafe Monitor.
 
-STORY: Pemantauan menampilkan gambar CCTV langsung dengan zona dan lima status per meja di atasnya. Pengunjung membaca lokasi dan memilih meja siap. Perubahan dari dipakai atau kotor menjadi siap menyorot zona pada kamera selama 20 detik. Saat data terputus, gambar ditutup pemberitahuan dan ketersediaan menjadi belum pasti.
+STORY: Pemantauan menampilkan gambar CCTV langsung dengan zona dan lima status per meja di atasnya. Pengunjung membaca lokasi dan memilih meja siap. Durasi sesi terlihat pada zona dan daftar meja, berhenti sementara selama ditinggal, lalu berlanjut saat kembali sebelum batas jeda. Perubahan dari dipakai atau kotor menjadi siap menyorot zona pada kamera selama 20 detik. Saat data terputus, gambar ditutup pemberitahuan dan ketersediaan menjadi belum pasti.
 
 FIRST VIEWPORT: Judul, waktu, tombol layar penuh, jumlah meja siap, dan grid CCTV asli per lantai atau area. Zona berwarna dengan nama serta status di atas gambar. Daftar status ringkas mengikuti kamera masing-masing.
 
